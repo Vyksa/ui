@@ -1,0 +1,285 @@
+.base,
+.popup {
+  --move-control: var(--vyksa-motion) var(--vyksa-ease);
+  --well: light-dark(#e2e1da, #171715);
+  --face: light-dark(#fffefa, #444440);
+  --rim: inset 0 1px 3px #0002, inset 0 0 0 1px #0001, 0 1px 0 #ffffff17;
+  --lift:
+    inset 0 1px 1px #ffffff38, inset 0 -1px 1px #0002, 0 1px 2px #0002,
+    0 2px 4px #0001;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  font: 500 14px/1.35 var(--vyksa-font);
+  color: var(--vyksa-color-text);
+  transition: opacity var(--move-control);
+}
+.base[data-disabled],
+.option[data-disabled],
+.segment[data-disabled] {
+  color: var(--vyksa-color-muted);
+  cursor: not-allowed;
+}
+.base[data-disabled] .control {
+  opacity: 0.5;
+}
+.caption,
+.trigger,
+.option,
+.marks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.output {
+  font:
+    500 13px ui-monospace,
+    monospace;
+  color: var(--vyksa-color-text);
+  white-space: nowrap;
+}
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  margin-top: 8px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  margin-inline: 12px;
+}
+.marks {
+  position: absolute;
+  inset: 0 0 auto;
+  gap: 0;
+  align-items: start;
+  pointer-events: none;
+}
+.marks i {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 4px;
+  background: var(--vyksa-color-muted);
+  opacity: 0.5;
+}
+.marks i:nth-child(5n + 1),
+.marks i:last-child {
+  height: 8px;
+  opacity: 0.94;
+}
+.track {
+  width: 100%;
+  height: 6px;
+  border-radius: 8px;
+  background: var(--well);
+  box-shadow: var(--rim);
+}
+.fill {
+  height: 100%;
+  background: var(--vyksa-color-accent);
+  border-radius: inherit;
+  box-shadow: inset 0 1px 2px #0002;
+}
+.knob {
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  width: 24px;
+  height: 26px;
+  border-radius: 8px;
+  background: linear-gradient(#fff2, transparent), var(--face);
+  box-shadow:
+    var(--lift),
+    0 0 0 1px #0002;
+  transition: box-shadow var(--move-control);
+}
+.knob:before {
+  content: "";
+  width: 2px;
+  height: 12px;
+  background: var(--vyksa-focus);
+  border-radius: 2px;
+  box-shadow:
+    -4px 0 #8885,
+    4px 0 #8885;
+}
+.knob:active,
+.control[data-dragging] .knob {
+  cursor: grabbing;
+  box-shadow:
+    inset 0 2px 4px #0002,
+    0 0 0 1px var(--vyksa-focus);
+}
+.segments {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  padding: 4px;
+  background: var(--well);
+  border-radius: 11px;
+  box-shadow: var(--rim);
+  height: var(--vyksa-height);
+}
+.slide {
+  position: absolute;
+  inset-block: 4px;
+  inset-inline-start: 4px;
+  width: calc((100% - 8px) / var(--count));
+  border-radius: 8px;
+  background: linear-gradient(#ffffff15, transparent), var(--face);
+  box-shadow: var(--lift);
+  transform: translateX(calc(100% * var(--index)));
+  transition: transform var(--move-control);
+  pointer-events: none;
+  z-index: -1;
+}
+.slide:dir(rtl) {
+  transform: translateX(calc(-100% * var(--index)));
+}
+.segment {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  min-width: 0;
+  border-radius: 8px;
+  color: var(--vyksa-color-muted);
+  font-size: 13px;
+  transition: color var(--move-control);
+  user-select: none;
+  padding-inline: 4px;
+}
+.segment span,
+.value {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.segment:is([data-checked], :hover):not([data-disabled]) {
+  color: var(--vyksa-color-text);
+}
+.slide:after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 7px);
+  bottom: 1px;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--vyksa-color-accent);
+}
+.trigger {
+  height: var(--vyksa-height);
+  border: 0;
+  border-radius: var(--vyksa-radius-md);
+  padding: 0 12px;
+  cursor: pointer;
+  background: linear-gradient(#ffffff12, transparent), var(--face);
+  box-shadow: var(--lift);
+  transition:
+    box-shadow var(--move-control),
+    opacity var(--move-control);
+}
+.trigger svg {
+  flex: none;
+  transition: transform var(--move-control);
+}
+.trigger[aria-expanded="true"] {
+  box-shadow: var(--rim);
+}
+.trigger[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+/* The raised face is lighter than the dark surface behind the control. */
+.trigger[data-placeholder],
+.trigger svg {
+  color: light-dark(#5e5e58, #c8c7c1);
+}
+.position {
+  z-index: 110;
+}
+.popup {
+  width: var(--anchor-width);
+  max-width: var(--available-width);
+  background: var(--vyksa-color-surface);
+  border: 1px solid var(--vyksa-color-border);
+  border-radius: 12px;
+  box-shadow:
+    0 3px 8px #0001,
+    0 14px 36px #0002;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--vyksa-fast),
+    transform var(--move-control);
+}
+@starting-style {
+  .popup[role="region"] {
+    opacity: 0;
+    transform: scale(0.987, 0.945);
+  }
+}
+.popup:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+  transform: scale(0.987, 0.945);
+}
+.list[data-empty] {
+  display: none;
+}
+.list {
+  box-sizing: border-box;
+  max-height: min(300px, calc(var(--available-height) - 2px));
+  padding: 4px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.option {
+  min-height: var(--vyksa-height);
+  padding-inline: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none;
+}
+.option[data-highlighted] {
+  background: var(--vyksa-color-fill);
+}
+.tick {
+  display: flex;
+  color: var(--vyksa-focus);
+}
+.base[data-disabled] * {
+  cursor: not-allowed;
+}
+.option:focus-visible,
+.segment:focus-visible,
+.trigger:focus-visible,
+.knob:has(:focus-visible) {
+  outline: 2px solid var(--vyksa-focus);
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .base,
+  .popup,
+  .knob,
+  .slide,
+  .segment,
+  .trigger svg {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .knob,
+  .track,
+  .trigger,
+  .segment[data-checked],
+  .option[data-highlighted] {
+    outline: 1px solid ButtonText;
+  }
+  .fill {
+    background: Highlight;
+  }
+}

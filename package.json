@@ -1,0 +1,30 @@
+{
+  "name": "vyksa",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "pnpm --filter playground dev",
+    "build": "pnpm reference && pnpm --filter @vyksa/ui build && pnpm --filter playground build",
+    "test": "vitest run --environment jsdom",
+    "check": "tsc --noEmit",
+    "reference": "node scripts/reference.mjs",
+    "a11y": "pnpm --filter @vyksa/ui build && node scripts/a11y.mjs",
+    "contrast": "pnpm --filter @vyksa/ui build && node scripts/contrast.mjs"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16",
+    "@testing-library/user-event": "^14",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "axe-core": "4.14.1",
+    "jsdom": "^27",
+    "playwright-core": "1.66.0",
+    "prettier": "^3",
+    "react": "^19",
+    "react-dom": "^19",
+    "typescript": "^5.9",
+    "vite": "^7",
+    "vitest": "^4"
+  }
+}

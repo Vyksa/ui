@@ -1,0 +1,243 @@
+.panel,
+.shade {
+  --settle: var(--vyksa-motion) var(--vyksa-ease);
+  transition:
+    opacity var(--vyksa-fast),
+    transform var(--settle);
+}
+.panel {
+  box-sizing: border-box;
+  font: 400 14px/1.45 var(--vyksa-font);
+  color: var(--vyksa-color-text);
+  background: var(--vyksa-color-surface);
+  border: 1px solid light-dark(#0001, #fff2);
+  border-radius: var(--vyksa-radius-lg);
+  box-shadow:
+    inset 0 1px 1px #ffffff18,
+    0 1px 3px #0001,
+    0 8px 20px -8px #0003,
+    0 24px 60px -16px #0003;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+.shade {
+  position: fixed;
+  inset: 0;
+  background: #100f0d66;
+  backdrop-filter: blur(4px);
+  z-index: 100;
+}
+.shade:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+}
+.dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(410px, calc(100vw - 32px));
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  z-index: 101;
+  padding: calc(var(--vyksa-space-4) * 1.5);
+  border-radius: 20px;
+}
+.dialog:is([data-starting-style], [data-ending-style]) {
+  transform: translateY(12px) scale(0.978);
+  opacity: 0;
+}
+.dialog[data-ending-style],
+.floating[data-ending-style] {
+  transition-duration: var(--vyksa-fast);
+}
+.title {
+  font-size: 18px;
+  line-height: 1.28;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  margin: 0;
+}
+.description {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--vyksa-color-muted);
+  margin: 6px 0 0;
+}
+.position {
+  z-index: 110;
+}
+.floating {
+  transform-origin: var(--transform-origin);
+  max-width: var(--available-width);
+  max-height: var(--available-height);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.floating:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+  transform: scale(0.97, 0.94);
+}
+.popover {
+  padding: var(--vyksa-space-4);
+  width: 280px;
+}
+.popover .title {
+  font-size: 15px;
+}
+.menu {
+  width: 218px;
+  padding: 5px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  min-height: var(--vyksa-height);
+  border-radius: var(--vyksa-radius-md);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  transition: background-color 90ms;
+}
+.item svg {
+  height: 16px;
+  width: 16px;
+  flex: none;
+}
+.item[data-disabled] {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.item:focus-visible {
+  outline: 2px solid var(--vyksa-focus);
+  outline-offset: -2px;
+}
+.item[data-highlighted] {
+  background: var(--vyksa-color-fill);
+}
+.danger {
+  color: light-dark(#b5262c, #ff8a86);
+}
+.danger[data-highlighted] {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.separator {
+  height: 1px;
+  margin: 5px 8px;
+  background: var(--vyksa-color-border);
+}
+.viewport {
+  position: fixed;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  right: 16px;
+  width: min(360px, calc(100vw - 32px));
+  z-index: 120;
+  outline: none;
+}
+.toast {
+  --y: calc(-1 * var(--toast-offset-y, 0px) - 10px * var(--toast-index, 0));
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 10px 12px 16px;
+  z-index: calc(1000 - var(--toast-index, 0));
+  transform: translate(var(--toast-swipe-movement-x, 0px), var(--y));
+  touch-action: pan-y;
+}
+.toast:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--vyksa-focus);
+  margin-right: 4px;
+}
+.toast:is([data-starting-style], [data-ending-style], [data-limited]) {
+  opacity: 0;
+  transform: translateY(calc(var(--y) + 10px)) scale(0.98);
+  pointer-events: none;
+}
+.toast[data-swiping] {
+  transition: none;
+}
+.toast[data-ending-style][data-swipe-direction="right"] {
+  transform: translate(110%, var(--y));
+}
+.message {
+  flex: 1;
+  min-width: 0;
+}
+.toastTitle {
+  font: inherit;
+  font-weight: 550;
+  margin: 0;
+}
+.toast .description {
+  font-size: 13px;
+  margin: 2px 0 0;
+}
+.dismiss,
+.action {
+  font: 550 13px var(--vyksa-font);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: none;
+  min-height: 32px;
+  border-radius: 8px;
+}
+.dismiss {
+  width: 32px;
+  color: var(--vyksa-color-muted);
+  background: transparent;
+}
+.action,
+.dismiss:hover {
+  background: var(--vyksa-color-fill);
+  color: var(--vyksa-color-text);
+}
+.action {
+  padding-inline: 10px;
+}
+.panel :is(.action, .dismiss):focus-visible,
+.toast:focus-visible {
+  outline: 2px solid var(--vyksa-focus);
+  outline-offset: -2px;
+}
+@media (pointer: coarse) {
+  .item {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .shade,
+  .item {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .item[data-highlighted] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* Base UI sends Tab through these keyboard-only sentinels. Keep them out
+   of hit testing and layout. Never change their tab order or hide them
+   with display:none, which would break focus transfer across the portal. */
+:global([data-base-ui-focus-guard][aria-hidden="true"]):is(
+  :has(~ [aria-haspopup="menu"][aria-expanded="true"]),
+  [aria-haspopup="menu"][aria-expanded="true"] ~ *,
+  .position > *
+) {
+  pointer-events: none;
+  width: 0 !important;
+  height: 0 !important;
+}

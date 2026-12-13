@@ -1,0 +1,137 @@
+.time-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.plates {
+  display: flex;
+  align-items: center;
+  gap: 0.85cqw;
+  font-size: 15.4cqw;
+  font-weight: 510;
+  letter-spacing: -0.04em;
+}
+.digit {
+  position: relative;
+  width: 12.4cqw;
+  height: 19cqw;
+  box-shadow:
+    0 1px 1px #ffffff18,
+    0 -1px 2px #0006;
+  border-radius: 1.55cqw;
+  background: #10100f;
+  overflow: hidden;
+}
+.colon {
+  width: 3.5cqw;
+  display: grid;
+  justify-content: center;
+  gap: 4cqw;
+}
+.colon:after,
+.colon:before {
+  content: "";
+  width: 1.65cqw;
+  height: 1.65cqw;
+  border-radius: 50%;
+  background: #dfded7;
+}
+.hinge {
+  position: absolute;
+  inset: 0;
+  perspective: 70cqw;
+}
+.leaf {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.leaf:before {
+  content: attr(data-number);
+  position: absolute;
+  inset-inline: 0;
+  display: grid;
+  place-items: center;
+  height: 19cqw;
+  line-height: 1;
+  padding-right: 0.04em;
+}
+.leaf.top {
+  top: 0;
+  transform-origin: center bottom;
+  background: linear-gradient(#252523, #1d1d1b);
+  border-radius: 1.55cqw 1.55cqw 0.45cqw 0.45cqw;
+}
+.leaf.bottom {
+  bottom: 0;
+  transform-origin: center top;
+  background: linear-gradient(#2f2f2c, #242422);
+  border-radius: 0.45cqw 0.45cqw 1.55cqw 1.55cqw;
+}
+.leaf.bottom:before {
+  bottom: 0;
+}
+.digit:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform: translateY(-50%);
+  background: #0d0d0caa;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stationary {
+    animation: cover var(--vyksa-motion) steps(1) both;
+  }
+  .falling {
+    animation: fall var(--vyksa-motion) ease-in both;
+  }
+  .landing {
+    animation: land var(--vyksa-motion) ease-out both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hinge {
+    display: none;
+  }
+}
+@keyframes cover {
+  0% {
+    visibility: visible;
+  }
+  100% {
+    visibility: hidden;
+  }
+}
+@keyframes fall {
+  0% {
+    transform: rotateX(0);
+  }
+  48%,
+  100% {
+    transform: rotateX(-90deg);
+    filter: brightness(0.5);
+  }
+}
+@keyframes land {
+  0%,
+  48% {
+    transform: rotateX(90deg);
+    filter: brightness(0.65);
+  }
+  90% {
+    transform: rotateX(-4deg);
+    filter: brightness(1);
+  }
+  100% {
+    transform: rotateX(0);
+  }
+}

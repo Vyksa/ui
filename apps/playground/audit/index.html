@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vyksa accessibility fixtures</title>
+    <style>
+      body {
+        background: var(--vyksa-color-surface);
+        color: var(--vyksa-color-text);
+        font: 14px var(--vyksa-font);
+      }
+      main {
+        max-width: 440px;
+        margin: auto;
+      }
+      article {
+        padding: 10px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <main></main>
+    <script type="module" src="./fixtures.tsx"></script>
+  </body>
+</html>

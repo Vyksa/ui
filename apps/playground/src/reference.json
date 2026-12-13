@@ -1,0 +1,1952 @@
+{
+  "Button": {
+    "description": "Primary action with a fixed outer edge. Set type to submit to submit a form.",
+    "entries": [
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "type",
+        "required": false,
+        "type": "\"button\" | \"submit\" | \"reset\""
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode"
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "React.ChangeEventHandler<HTMLButtonElement, Element>"
+      },
+      {
+        "name": "onClick",
+        "required": false,
+        "type": "React.MouseEventHandler<HTMLButtonElement>"
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\""
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\""
+      }
+    ]
+  },
+  "IconButton": {
+    "description": "Square action. Supply an aria-label that describes the action.",
+    "entries": [
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "type",
+        "required": false,
+        "type": "\"button\" | \"submit\" | \"reset\""
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "aria-label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode"
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "React.ChangeEventHandler<HTMLButtonElement, Element>"
+      },
+      {
+        "name": "onClick",
+        "required": false,
+        "type": "React.MouseEventHandler<HTMLButtonElement>"
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\""
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\""
+      }
+    ]
+  },
+  "Input": {
+    "description": "Native single-line input with an inset focus ring. Pair it with Field for errors.",
+    "entries": [
+      {
+        "name": "checked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "string | number"
+      },
+      {
+        "name": "min",
+        "required": false,
+        "type": "string | number"
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "placeholder",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "readOnly",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "required",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "step",
+        "required": false,
+        "type": "string | number"
+      },
+      {
+        "name": "type",
+        "required": false,
+        "type": "React.HTMLInputTypeAttribute"
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "React.ChangeEventHandler<HTMLInputElement, HTMLInputElement>"
+      },
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode"
+      },
+      {
+        "name": "onClick",
+        "required": false,
+        "type": "React.MouseEventHandler<HTMLInputElement>"
+      }
+    ]
+  },
+  "Textarea": {
+    "description": "Multiline input with native rows, validation and vertical resizing.",
+    "entries": [
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "placeholder",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "readOnly",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "required",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "rows",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "React.ChangeEventHandler<HTMLTextAreaElement, HTMLTextAreaElement>"
+      },
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode"
+      },
+      {
+        "name": "onClick",
+        "required": false,
+        "type": "React.MouseEventHandler<HTMLTextAreaElement>"
+      }
+    ]
+  },
+  "Card": {
+    "description": "A padded surface for related content. Pass standard div props.",
+    "entries": [
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode"
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "React.ChangeEventHandler<HTMLDivElement, Element>"
+      },
+      {
+        "name": "onClick",
+        "required": false,
+        "type": "React.MouseEventHandler<HTMLDivElement>"
+      }
+    ]
+  },
+  "Separator": {
+    "description": "Horizontal thematic break with token-based spacing.",
+    "entries": [
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode"
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "React.ChangeEventHandler<HTMLHRElement, Element>"
+      },
+      {
+        "name": "onClick",
+        "required": false,
+        "type": "React.MouseEventHandler<HTMLHRElement>"
+      }
+    ]
+  },
+  "Checkbox": {
+    "description": "Labeled checkbox. Pass indeterminate for a partially selected group.",
+    "entries": [
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "onClick",
+        "required": false,
+        "type": "((event: BaseUIEvent<React.MouseEvent<HTMLSpanElement, MouseEvent>>) => void)"
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "checked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "onCheckedChange",
+        "required": false,
+        "type": "((checked: boolean, eventDetails: CheckboxRootChangeEventDetails) => void)"
+      },
+      {
+        "name": "readOnly",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "required",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "indeterminate",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
+  "Switch": {
+    "description": "Immediate on/off setting. Use checked and onCheckedChange for controlled mode.",
+    "entries": [
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "onClick",
+        "required": false,
+        "type": "((event: BaseUIEvent<React.MouseEvent<HTMLSpanElement, MouseEvent>>) => void)"
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "checked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "onCheckedChange",
+        "required": false,
+        "type": "((checked: boolean, eventDetails: S.Root.ChangeEventDetails) => void)"
+      },
+      {
+        "name": "readOnly",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "required",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
+  "Tooltip": {
+    "description": "Short description shown on hover or keyboard focus. The trigger must forward its ref and props.",
+    "entries": [
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactElement<unknown, string | React.JSXElementConstructor<any>>"
+      },
+      {
+        "name": "content",
+        "required": true,
+        "type": "ReactNode"
+      },
+      {
+        "name": "side",
+        "required": false,
+        "type": "\"top\" | \"bottom\" | \"left\" | \"right\""
+      }
+    ]
+  },
+  "Slider": {
+    "description": "Horizontal numeric control with optional engraved scale. Use onValueCommitted for costly updates.",
+    "entries": [
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "min",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "name": "step",
+        "required": false,
+        "type": "number"
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "((value: number, eventDetails: Range.Root.ChangeEventDetails) => void)"
+      },
+      {
+        "name": "onValueCommitted",
+        "required": false,
+        "type": "((value: number, eventDetails: Range.Root.CommitEventDetails) => void)"
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "unit",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "marks",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
+  "SegmentedControl": {
+    "description": "Radio group with a sliding indicator. Defaults to the first enabled option.",
+    "entries": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "items",
+        "required": true,
+        "type": "readonly Choice<T>[]"
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "T"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "T"
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "((value: T) => void)"
+      }
+    ]
+  },
+  "Select": {
+    "description": "Anchored choice list with typeahead. Use unique string values. An empty list disables the trigger.",
+    "entries": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "items",
+        "required": true,
+        "type": "readonly Choice<T>[]"
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "T | null"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "T | null"
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "((value: T | null) => void)"
+      },
+      {
+        "name": "placeholder",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "required",
+        "required": false,
+        "type": "boolean"
+      }
+    ]
+  },
+  "Dialog": {
+    "description": "Modal surface with focus containment. Compose Root, Trigger, Content, Title and Close.",
+    "entries": [
+      {
+        "name": "Root",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Trigger",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Content",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Close",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Title",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Description",
+        "required": false,
+        "type": "Part"
+      }
+    ]
+  },
+  "Popover": {
+    "description": "Nonmodal anchored content. Supply a Title or aria-label on Content.",
+    "entries": [
+      {
+        "name": "Root",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Trigger",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Content",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Close",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Title",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Description",
+        "required": false,
+        "type": "Part"
+      }
+    ]
+  },
+  "DropdownMenu": {
+    "description": "Keyboard-navigable action list. Item onClick runs the action and closes the menu by default.",
+    "entries": [
+      {
+        "name": "Root",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Trigger",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Content",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Item",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Separator",
+        "required": false,
+        "type": "Part"
+      }
+    ]
+  },
+  "Toast": {
+    "description": "Wrap an area in Provider and call useManager in a descendant to add or close notifications.",
+    "entries": [
+      {
+        "name": "Provider",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "useManager",
+        "required": false,
+        "type": "Part"
+      }
+    ]
+  },
+  "Flex": {
+    "description": "Flex row with a token-sized gap. Numeric spacing is in pixels.",
+    "entries": [
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "React.ReactNode"
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "React.ChangeEventHandler<HTMLDivElement, Element>"
+      },
+      {
+        "name": "onClick",
+        "required": false,
+        "type": "React.MouseEventHandler<HTMLDivElement>"
+      }
+    ]
+  },
+  "Stack": {
+    "description": "Vertical flow. Use gap to space siblings without margins.",
+    "entries": [
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "React.ReactNode"
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "React.ChangeEventHandler<HTMLDivElement, Element>"
+      },
+      {
+        "name": "onClick",
+        "required": false,
+        "type": "React.MouseEventHandler<HTMLDivElement>"
+      }
+    ]
+  },
+  "Grid": {
+    "description": "Equal columns or a custom CSS grid template. Defaults to responsive 220px tracks.",
+    "entries": [
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "React.ReactNode"
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "React.ChangeEventHandler<HTMLDivElement, Element>"
+      },
+      {
+        "name": "onClick",
+        "required": false,
+        "type": "React.MouseEventHandler<HTMLDivElement>"
+      },
+      {
+        "name": "columns",
+        "required": false,
+        "type": "string | number"
+      },
+      {
+        "name": "gap",
+        "required": false,
+        "type": "Property.Gap<string | number>"
+      }
+    ]
+  },
+  "Container": {
+    "description": "Centered content region with a maximum inline size and built-in gutters.",
+    "entries": [
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "React.ReactNode"
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "React.ChangeEventHandler<HTMLDivElement, Element>"
+      },
+      {
+        "name": "onClick",
+        "required": false,
+        "type": "React.MouseEventHandler<HTMLDivElement>"
+      },
+      {
+        "name": "maxWidth",
+        "required": false,
+        "type": "Property.MaxWidth<string | number>"
+      }
+    ]
+  },
+  "ScrollArea": {
+    "description": "Bounded keyboard-scrollable region. Supply an accessible name via label.",
+    "entries": [
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "React.ReactNode"
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "React.ChangeEventHandler<HTMLDivElement, Element>"
+      },
+      {
+        "name": "onClick",
+        "required": false,
+        "type": "React.MouseEventHandler<HTMLDivElement>"
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "maxHeight",
+        "required": false,
+        "type": "Property.MaxHeight<string | number>"
+      }
+    ]
+  },
+  "ButtonGroup": {
+    "description": "Groups related actions with a shared accessible name.",
+    "entries": [
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "React.ReactNode"
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "React.ChangeEventHandler<HTMLDivElement, Element>"
+      },
+      {
+        "name": "onClick",
+        "required": false,
+        "type": "React.MouseEventHandler<HTMLDivElement>"
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string"
+      }
+    ]
+  },
+  "Text": {
+    "description": "Inline type scale for captions, body copy, headings and numeric readouts.",
+    "entries": [
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "React.ReactNode"
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "React.ChangeEventHandler<HTMLSpanElement, Element>"
+      },
+      {
+        "name": "onClick",
+        "required": false,
+        "type": "React.MouseEventHandler<HTMLSpanElement>"
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "\"number\" | \"body\" | \"caption\" | \"heading\""
+      }
+    ]
+  },
+  "Toggle": {
+    "description": "Pressable binary action. Set pressed for controlled use or defaultPressed for local state.",
+    "entries": [
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "type",
+        "required": false,
+        "type": "\"button\" | \"submit\" | \"reset\""
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode"
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "React.ChangeEventHandler<HTMLButtonElement, Element>"
+      },
+      {
+        "name": "onClick",
+        "required": false,
+        "type": "React.MouseEventHandler<HTMLButtonElement>"
+      },
+      {
+        "name": "variant",
+        "required": false,
+        "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\""
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\""
+      },
+      {
+        "name": "pressed",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "defaultPressed",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "onPressedChange",
+        "required": false,
+        "type": "((pressed: boolean) => void)"
+      }
+    ]
+  },
+  "Field": {
+    "description": "Associates one text control with its label, hint and validation error.",
+    "entries": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "ReactNode"
+      },
+      {
+        "name": "hint",
+        "required": false,
+        "type": "ReactNode"
+      },
+      {
+        "name": "error",
+        "required": false,
+        "type": "ReactNode"
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactElement<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLInputElement>, HTMLInputElement> | React.DetailedHTMLProps<React.TextareaHTMLAttributes<HTMLTextAreaElement>, HTMLTextAreaElement>, string | React.JSXElementConstructor<...>>"
+      }
+    ]
+  },
+  "RadioGroup": {
+    "description": "Keyboard-navigable single choice group with an optional form name.",
+    "entries": [
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "T"
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "T"
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "required",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "((value: T, eventDetails: Group.ChangeEventDetails) => void)"
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "items",
+        "required": true,
+        "type": "readonly Choice<T>[]"
+      }
+    ]
+  },
+  "Combobox": {
+    "description": "Search a list of unique strings and submit the selected item.",
+    "entries": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "items",
+        "required": true,
+        "type": "readonly string[]"
+      },
+      {
+        "name": "placeholder",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "required",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string | null"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | null"
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "((value: string | null) => void)"
+      }
+    ]
+  },
+  "FileUpload": {
+    "description": "OS file chooser. Pass onFiles to process the selected files locally. No upload is performed.",
+    "entries": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "accept",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "multiple",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "onFiles",
+        "required": false,
+        "type": "((files: File[]) => void)"
+      }
+    ]
+  },
+  "ColorPicker": {
+    "description": "Native color well with a live hex readout. Use six-digit hex values.",
+    "entries": [
+      {
+        "name": "name",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "((color: string) => void)"
+      }
+    ]
+  },
+  "Tabs": {
+    "description": "Content sections with stable values. Arrow keys can focus disabled tabs for discovery, but cannot activate them.",
+    "entries": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "items",
+        "required": true,
+        "type": "readonly { label: string; value: string; content: ReactNode; disabled?: boolean; }[]"
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "((value: string) => void)"
+      }
+    ]
+  },
+  "NavigationMenu": {
+    "description": "Horizontal route navigation that wraps at smaller sizes.",
+    "entries": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "items",
+        "required": true,
+        "type": "readonly { label: string; href: string; }[]"
+      },
+      {
+        "name": "current",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
+  "Sidebar": {
+    "description": "Vertical navigation for a page or application section.",
+    "entries": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "items",
+        "required": true,
+        "type": "readonly { label: string; href: string; }[]"
+      },
+      {
+        "name": "current",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
+  "Breadcrumbs": {
+    "description": "Path to the current page. The final item is rendered as text.",
+    "entries": [
+      {
+        "name": "items",
+        "required": true,
+        "type": "readonly { label: string; href?: string; }[]"
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
+  "Pagination": {
+    "description": "One-based pagination for a controlled page number.",
+    "entries": [
+      {
+        "name": "page",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "name": "pages",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "name": "onPageChange",
+        "required": true,
+        "type": "(page: number) => void"
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
+  "Badge": {
+    "description": "Small inline status or category.",
+    "entries": [
+      {
+        "name": "tone",
+        "required": false,
+        "type": "Tone"
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode"
+      }
+    ]
+  },
+  "Avatar": {
+    "description": "Avatar with a stable size and initials fallback for failed or missing photos.",
+    "entries": [
+      {
+        "name": "name",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "src",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "number"
+      }
+    ]
+  },
+  "Table": {
+    "description": "Scrollable semantic table. Provide thead, tbody and an accessible name.",
+    "entries": [
+      {
+        "name": "defaultChecked",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string | number | readonly string[]"
+      },
+      {
+        "name": "className",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode"
+      },
+      {
+        "name": "onChange",
+        "required": false,
+        "type": "React.ChangeEventHandler<HTMLTableElement, Element>"
+      },
+      {
+        "name": "onClick",
+        "required": false,
+        "type": "React.MouseEventHandler<HTMLTableElement>"
+      }
+    ]
+  },
+  "Accordion": {
+    "description": "Collapsible sections. Use unique string values and an array for defaultValue.",
+    "entries": [
+      {
+        "name": "items",
+        "required": true,
+        "type": "readonly { value: string; title: string; content: ReactNode; }[]"
+      },
+      {
+        "name": "multiple",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "headingLevel",
+        "required": false,
+        "type": "2 | 3 | 4 | 5 | 6"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string[]"
+      }
+    ]
+  },
+  "Alert": {
+    "description": "Inline feedback. Use danger for urgent messages announced as alerts.",
+    "entries": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode"
+      },
+      {
+        "name": "tone",
+        "required": false,
+        "type": "Tone"
+      }
+    ]
+  },
+  "Progress": {
+    "description": "Determinate progress with a bounded numeric value.",
+    "entries": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "value",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "number"
+      }
+    ]
+  },
+  "Spinner": {
+    "description": "Busy indicator for short operations.",
+    "entries": [
+      {
+        "name": "label",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "size",
+        "required": false,
+        "type": "number"
+      }
+    ]
+  },
+  "Skeleton": {
+    "description": "Decorative content placeholder. Set aria-busy on the enclosing region.",
+    "entries": [
+      {
+        "name": "width",
+        "required": false,
+        "type": "string | number"
+      },
+      {
+        "name": "height",
+        "required": false,
+        "type": "string | number"
+      }
+    ]
+  },
+  "EmptyState": {
+    "description": "Centered empty state with optional explanation and recovery action.",
+    "entries": [
+      {
+        "name": "title",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "description",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "children",
+        "required": false,
+        "type": "ReactNode"
+      }
+    ]
+  },
+  "CommandPalette": {
+    "description": "A searchable, controlled command dialog. Commands are matched by visible label.",
+    "entries": [
+      {
+        "name": "open",
+        "required": true,
+        "type": "boolean"
+      },
+      {
+        "name": "onOpenChange",
+        "required": true,
+        "type": "(open: boolean) => void"
+      },
+      {
+        "name": "commands",
+        "required": true,
+        "type": "readonly { label: string; run: () => void; }[]"
+      },
+      {
+        "name": "label",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
+  "DataTable": {
+    "description": "Client-side filtering, column sorting and pagination. The source rows are never mutated.",
+    "entries": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "rows",
+        "required": true,
+        "type": "readonly Row[]"
+      },
+      {
+        "name": "columns",
+        "required": true,
+        "type": "readonly Column<Row>[]"
+      },
+      {
+        "name": "rowKey",
+        "required": true,
+        "type": "(row: Row) => string | number"
+      },
+      {
+        "name": "pageSize",
+        "required": false,
+        "type": "number"
+      }
+    ]
+  },
+  "Drawer": {
+    "description": "Edge sheet sharing Dialog’s focus management, close actions and titles.",
+    "entries": [
+      {
+        "name": "Content",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Root",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Trigger",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Close",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Title",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Description",
+        "required": false,
+        "type": "Part"
+      }
+    ]
+  },
+  "ContextMenu": {
+    "description": "Contextual actions opened by right click or long press. Include a keyboard-accessible alternative.",
+    "entries": [
+      {
+        "name": "Root",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Trigger",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Item",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Separator",
+        "required": false,
+        "type": "Part"
+      },
+      {
+        "name": "Content",
+        "required": false,
+        "type": "Part"
+      }
+    ]
+  },
+  "Calendar": {
+    "description": "Inline monthly calendar with locale-aware keyboard navigation.",
+    "entries": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string | null"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "((value: string | null) => void)"
+      },
+      {
+        "name": "min",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      }
+    ]
+  },
+  "DatePicker": {
+    "description": "A typed date field and an anchored calendar. min and max are inclusive.",
+    "entries": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string | null"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "((value: string | null) => void)"
+      },
+      {
+        "name": "min",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "required",
+        "required": false,
+        "type": "boolean"
+      }
+    ]
+  },
+  "DateRangePicker": {
+    "description": "Start and end fields with an interactive range calendar.",
+    "entries": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "min",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "max",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "DateRange | null"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "DateRange"
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "((range: DateRange | null) => void)"
+      },
+      {
+        "name": "required",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "startName",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "endName",
+        "required": false,
+        "type": "string"
+      }
+    ]
+  },
+  "TimePicker": {
+    "description": "Keyboard-editable hours and minutes. Values use HH:mm in either display cycle.",
+    "entries": [
+      {
+        "name": "label",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "defaultValue",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "value",
+        "required": false,
+        "type": "string | null"
+      },
+      {
+        "name": "disabled",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "onValueChange",
+        "required": false,
+        "type": "((value: string | null) => void)"
+      },
+      {
+        "name": "name",
+        "required": false,
+        "type": "string"
+      },
+      {
+        "name": "required",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "name": "hourCycle",
+        "required": false,
+        "type": "12 | 24"
+      }
+    ]
+  }
+}

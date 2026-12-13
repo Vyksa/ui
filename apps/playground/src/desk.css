@@ -1,0 +1,523 @@
+.views {
+  display: flex;
+  gap: 20px;
+  margin-left: 20px;
+}
+.views a {
+  font-size: 13px;
+  font-weight: 510;
+  color: var(--muted);
+  transition: color var(--move);
+}
+.views a:is([aria-current], :hover) {
+  color: var(--ink);
+}
+.views a[aria-current]:before {
+  content: "";
+  position: absolute;
+  margin: 6px 0 0 -10px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.desk {
+  min-height: calc(100svh - 73px);
+  display: grid;
+  place-items: center;
+  padding: 44px 4vw 8vh;
+  background: radial-gradient(
+    ellipse at 38% 25%,
+    light-dark(#f6f5f0, #282827),
+    light-dark(#dfded7, #111110) 95%
+  );
+}
+.instrument {
+  width: min(896px, 100%);
+  display: grid;
+  grid-template-columns: 42% 58%;
+  background: light-dark(#faf9f4, #242422);
+  border-radius: 36px;
+  box-shadow:
+    inset 0 1px 1px #ffffff42,
+    0 1px 0 1px light-dark(#c2c0b9, #121210),
+    0 4px 5px -1px #0002,
+    0 22px 40px -16px #15110a50,
+    0 58px 75px -35px #100f0a30;
+}
+.timer,
+.agenda {
+  min-width: 0;
+}
+.timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border-radius: 36px 0 0 36px;
+  padding: 40px 8% 30px;
+  background: linear-gradient(
+    125deg,
+    light-dark(#e8e7e0, #393936),
+    light-dark(#d5d4cb, #2a2a27)
+  );
+  box-shadow:
+    inset 0 1px 2px #ffffff45,
+    inset -1px 0 1px #0003;
+}
+.dial {
+  width: min(100%, 290px);
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #302f2b, #1d1d1b 65%);
+  box-shadow:
+    inset 0 0 0 2px #131311,
+    inset 0 4px 8px #0006,
+    0 -2px 3px #0005,
+    0 2px 2px #fff6,
+    0 0 0 6px #0001;
+  container-type: inline-size;
+}
+.dial:active {
+  cursor: grabbing;
+}
+.dial[aria-disabled="true"] {
+  cursor: default;
+  touch-action: auto;
+}
+.dial:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: -2px;
+}
+.dial svg {
+  width: 100%;
+  position: absolute;
+  pointer-events: none;
+}
+.dial line {
+  stroke: #696963;
+  stroke-linecap: round;
+  transition: stroke var(--move);
+}
+.dial .lit {
+  stroke: #ff702f;
+}
+.dial g {
+  transform-origin: center;
+}
+.readout {
+  width: 73%;
+  aspect-ratio: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 3cqw;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #393936, #262623);
+  box-shadow:
+    inset 0 1px 1px #ffffff35,
+    0 1px 1px 1px #121211,
+    0 5px 12px #0007;
+  color: #faf9f3;
+  pointer-events: none;
+}
+.stamp,
+.tally {
+  font:
+    500 11px/1.3 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 1.55px;
+  color: var(--muted);
+}
+.readout .stamp {
+  color: #c3c2b9;
+  font-size: 3.7cqw;
+}
+.readout output {
+  font-size: 18cqw;
+  font-weight: 430;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+}
+.grip {
+  width: 15cqw;
+  height: 4cqw;
+  background: repeating-linear-gradient(
+    90deg,
+    #181817 0px,
+    #181817 2px,
+    #ffffff21 2px,
+    transparent 4px
+  );
+  border-radius: 1px;
+}
+.transport {
+  display: grid;
+  grid-template-columns: 1fr 48px;
+  gap: 12px;
+  width: min(100%, 250px);
+  margin: 34px 0 20px;
+}
+.transport button {
+  height: 48px;
+  width: 100%;
+  font-size: 16px;
+  border-radius: 14px;
+}
+.timer > label {
+  flex-direction: row-reverse;
+  color: var(--ink);
+  font-size: 13px;
+}
+.agenda {
+  padding: 48px 9% 40px;
+  display: flex;
+  flex-direction: column;
+}
+.agenda h1 {
+  font-size: 50px;
+  margin: 9px 0 0;
+  letter-spacing: -0.055em;
+}
+.tally {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 12px;
+  align-self: end;
+  margin-bottom: 7px;
+}
+.entries {
+  position: relative;
+  height: 248px;
+  overflow: auto;
+  margin: 22px 0;
+  scrollbar-width: thin;
+}
+.entry {
+  display: flex;
+  align-items: center;
+  min-height: 62px;
+  border-bottom: 1px solid light-dark(#deded6, #ffffff14);
+  gap: 8px;
+}
+.entry label {
+  flex: 1;
+  min-width: 0;
+  min-height: 60px;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  gap: 15px;
+}
+.entry .task {
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  padding-block: 6px;
+}
+.entry button {
+  color: var(--muted);
+  opacity: 0.65;
+  flex: none;
+}
+.entry button:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+.agenda form {
+  display: flex;
+  align-items: center;
+  background: light-dark(#eeede7, #1b1b19);
+  padding: 5px;
+  border-radius: 14px;
+  margin-top: auto;
+  box-shadow:
+    inset 0 1px 3px #0001,
+    0 1px 0 #ffffff17;
+}
+.agenda form {
+  transition: box-shadow var(--move);
+}
+.agenda form:has(input:focus-visible) {
+  box-shadow:
+    inset 0 0 0 2px var(--vyksa-focus),
+    inset 0 2px 6px #0001;
+}
+.agenda form input,
+.agenda form input:focus-visible {
+  outline: none;
+  border: none;
+  background: none;
+  box-shadow: none;
+  font-size: 15px;
+  min-width: 0;
+}
+.agenda form button {
+  flex: none;
+}
+@media (max-width: 870px) {
+  .finder span,
+  kbd {
+    display: none;
+  }
+  .views {
+    margin: 0;
+  }
+  .agenda {
+    padding-inline: 7%;
+  }
+}
+@media (max-width: 720px) {
+  .desk {
+    padding: 24px 4vw 48px;
+  }
+  .instrument {
+    grid-template-columns: 100%;
+    max-width: 470px;
+    border-radius: 26px;
+  }
+  .timer {
+    border-radius: 26px 26px 0 0;
+    display: grid;
+    grid-template-columns: 54% 46%;
+    grid-template-rows: 1fr auto auto 1fr;
+    padding: 22px 5%;
+    justify-items: center;
+  }
+  .dial {
+    grid-row: 1/5;
+    justify-self: start;
+    width: 94%;
+  }
+  .transport {
+    grid-row: 2;
+    grid-template-columns: 1fr 36px;
+    gap: 6px;
+    margin: 0 0 14px;
+  }
+  .transport button {
+    height: 36px;
+    border-radius: 10px;
+    font-size: 13px;
+    padding: 0 5px;
+  }
+  .transport button:first-child svg {
+    display: none;
+  }
+  .timer > label {
+    grid-row: 3;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .agenda {
+    padding: 25px 7%;
+  }
+  .agenda h1 {
+    font-size: 38px;
+  }
+  .entries {
+    position: relative;
+    height: 224px;
+    margin: 16px 0;
+  }
+  .entry {
+    min-height: 56px;
+  }
+  .entry label {
+    min-height: 54px;
+    font-size: 15px;
+    gap: 10px;
+  }
+  header .wrap {
+    gap: 10px;
+  }
+  .views {
+    gap: 14px;
+  }
+  .views a {
+    font-size: 12px;
+  }
+  header .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  header .brand svg {
+    margin: 0;
+    width: 25px;
+  }
+  header .themes button {
+    width: 26px;
+  }
+}
+@media (max-width: 400px) {
+  header .finder {
+    display: none;
+  }
+  header .themes {
+    margin-left: auto;
+  }
+  .timer > label {
+    flex-direction: column-reverse;
+  }
+  .tally {
+    font-size: 11px;
+  }
+}
+
+.entry .task:after {
+  display: none;
+}
+.entry .task {
+  background: linear-gradient(currentColor, currentColor) 0 center / 0 1px
+    no-repeat;
+  transition:
+    background-size var(--move),
+    color var(--move);
+}
+.entry .done {
+  background-size: 100% 1px;
+}
+.entry label > span:last-child:not([role]) {
+  min-width: 0;
+}
+
+/* Keep keyboard focus inside the casing and out of adjacent controls. */
+header :is(button, a):focus-visible {
+  outline: 2px solid var(--vyksa-focus);
+  outline-offset: -3px;
+}
+.desk .transport button:first-child:focus-visible {
+  outline-color: white;
+}
+.desk .entry:has([role="checkbox"]:focus-visible),
+.timer > label:has([role="switch"]:focus-visible) {
+  outline: 2px solid var(--vyksa-focus);
+  outline-offset: -2px;
+  border-radius: 10px;
+}
+.desk :is([role="checkbox"], [role="switch"]):focus-visible {
+  outline: none;
+}
+.entry,
+.timer > label {
+  padding-inline: 6px;
+}
+.timer > label {
+  min-height: 36px;
+}
+.views a {
+  padding: 6px;
+  border-radius: 6px;
+}
+.views a[aria-current]:before {
+  margin-left: -7px;
+}
+.transport-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.transport button {
+  overflow: hidden;
+}
+.count {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+.readout .stamp {
+  position: relative;
+}
+.readout .stamp:before {
+  content: "";
+  position: absolute;
+  right: calc(100% + 2cqw);
+  top: 50%;
+  width: 1.55cqw;
+  height: 1.55cqw;
+  border-radius: 50%;
+  background: #ff7139;
+  box-shadow: 0 0 2.4cqw #ff702fa6;
+  transform: translateY(-50%);
+  opacity: 0;
+}
+.timer[data-running="true"] .stamp:before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dial:not(:active) g {
+    transition: transform var(--move);
+  }
+  .readout {
+    transition:
+      transform var(--move),
+      box-shadow var(--move);
+  }
+  .dial[aria-disabled="false"]:active .readout {
+    transform: translateY(1px) scale(0.989);
+    box-shadow:
+      inset 0 1px 3px #0004,
+      0 1px 3px #0006;
+    transition-duration: 85ms;
+  }
+  .timer[data-running="true"] .stamp:before {
+    animation: pulse 2s ease-in-out infinite alternate;
+  }
+  .transport-label,
+  .count,
+  .readout .stamp {
+    animation: slide var(--move);
+  }
+  .rewind {
+    animation: rewind calc(var(--vyksa-motion) * 1.45) var(--vyksa-ease);
+  }
+  .transport-label {
+    transition: translate var(--move);
+  }
+  .desk button:active:enabled .transport-label {
+    translate: 0 1px;
+    transition-duration: 75ms;
+  }
+  .desk .entry button svg {
+    transition: rotate var(--move);
+  }
+  .entries {
+    scroll-behavior: smooth;
+  }
+  .entry button:hover svg {
+    rotate: 90deg;
+  }
+}
+@keyframes pulse {
+  to {
+    opacity: 0.52;
+  }
+}
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes rewind {
+  from {
+    transform: rotate(300deg);
+  }
+}
+@media (max-width: 420px) {
+  header .views {
+    gap: 4px;
+  }
+  .timer > label {
+    padding: 4px;
+  }
+}
+@media (forced-colors: active) {
+  .agenda form:has(input:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
