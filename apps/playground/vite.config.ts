@@ -3,6 +3,8 @@ import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
 export default defineConfig(({ command }) => ({
   plugins: [react()],
+  // Keep assets relative so hash routes work under the GitHub Pages project path.
+  base: "./",
   build: {
     rollupOptions: {
       output: {
