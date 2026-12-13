@@ -1,3 +1,4 @@
+import { useText } from "../language";
 import { useState } from "react";
 import {
   Card,
@@ -10,33 +11,50 @@ import {
   Text,
 } from "@vyksa/ui";
 import { Check } from "lucide-react";
-const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
 export default function Habit() {
+  const t = useText();
+  const days = [
+    t("Mon"),
+    t("Tue"),
+    t("Wed"),
+    t("Thu"),
+    t("Fri"),
+    t("Sat"),
+    t("Sun"),
+  ];
+  const samples = [
+    t("Walk outside"),
+    t("Read 20 pages"),
+    t("Stretch"),
+    t("Practice piano"),
+  ];
   const [habits, set] = useState(
-    ["Walk outside", "Read 20 pages", "Stretch", "Practice piano"].map(
-      (title, i) => ({ title, done: days.map((_, j) => j < 4 && i !== j) }),
-    ),
+    samples.map((title, i) => ({
+      title,
+      done: days.map((_, j) => j < 4 && i !== j),
+    })),
   );
   const total = habits.reduce((n, h) => n + h.done.filter(Boolean).length, 0);
   return (
     <Card>
       <Stack gap={26}>
         <Flex justifyContent="space-between" alignItems="center">
-          <Text variant="heading">Weekly rituals</Text>
+          <Text variant="heading">{t("Weekly rituals")}</Text>
           <Text variant="number">
             {total} / {habits.length * 7}
           </Text>
         </Flex>
-        <Progress label="Week" value={total} max={habits.length * 7} />
+        <Progress label={t("Week")} value={total} max={habits.length * 7} />
         <div className="habits">
           {habits.map((h, i) => (
             <div className="habit" key={i}>
-              <strong>{h.title}</strong>
+              <strong>{samples[i] ?? h.title}</strong>
               {days.map((day, j) => (
                 <div key={day}>
                   <small>{day}</small>
                   <Toggle
-                    aria-label={h.title + " " + day}
+                    aria-label={(samples[i] ?? h.title) + " " + day}
                     pressed={h.done[j]}
                     onPressedChange={(on) =>
                       set(
@@ -74,10 +92,10 @@ export default function Habit() {
           <Input
             required
             name="title"
-            placeholder="New ritual"
-            aria-label="New ritual"
+            placeholder={t("New ritual")}
+            aria-label={t("New ritual")}
           />
-          <Button type="submit">Add</Button>
+          <Button type="submit">{t("Add")}</Button>
         </form>
       </Stack>
     </Card>

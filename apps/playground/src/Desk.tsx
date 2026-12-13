@@ -1,3 +1,4 @@
+import { useText } from "./language";
 import { FlipClock } from "./FlipClock";
 import {
   useLayoutEffect,
@@ -26,6 +27,7 @@ function loadTasks(): Task[] {
   );
 }
 function List() {
+  const t = useText();
   const [tasks, update] = useState(loadTasks);
   const [title, edit] = useState("");
   const [date, setDate] = useState(() => new Date());
@@ -78,15 +80,18 @@ function List() {
     }
   }, [tasks]);
   const { add } = Toast.useManager();
+  // Seed tasks have numeric IDs. Never translate text entered by a visitor.
+  const taskTitle = (task: Task) =>
+    /^[0-3]$/.test(task.id) ? t(task.title) : task.title;
   function remove(task: Task) {
     const index = tasks.indexOf(task);
     update(tasks.filter((item) => item !== task));
     add({
-      title: "Task removed",
-      description: task.title.slice(0, 55),
+      title: t("Task removed"),
+      description: taskTitle(task).slice(0, 55),
       timeout: 6500,
       actionProps: {
-        children: "Undo",
+        children: t("Undo"),
         onClick: () =>
           update((current) => {
             if (current.some((item) => item.id === task.id)) return current;
@@ -101,41 +106,45 @@ function List() {
   return (
     <section className="agenda">
       <div className="stamp">
-        {date.toLocaleDateString("en-US", {
+        {date.toLocaleDateString(t("en-US"), {
           weekday: "long",
           month: "short",
           day: "numeric",
         })}
       </div>
       <div className="between">
-        <h1>Today</h1>
+        <h1>{t("Today")}</h1>
         <span className="tally" aria-live="polite">
           <span className="count" key={completed}>
             {completed}
           </span>{" "}
-          / {tasks.length} done
+          / {tasks.length} {t("done")}
         </span>
       </div>
       <div className="entries" ref={scroll}>
-        {tasks.map((t) => (
-          <div className="entry" data-id={t.id} key={t.id}>
+        {tasks.map((task) => (
+          <div className="entry" data-id={task.id} key={task.id}>
             <Checkbox
-              checked={t.done}
+              checked={task.done}
               onCheckedChange={(done) =>
                 update(
-                  tasks.map((item) => (item === t ? { ...t, done } : item)),
+                  tasks.map((item) =>
+                    item === task ? { ...task, done } : item,
+                  ),
                 )
               }
             >
               <span>
-                <span className={t.done ? "task done" : "task"}>{t.title}</span>
+                <span className={task.done ? "task done" : "task"}>
+                  {taskTitle(task)}
+                </span>
               </span>
             </Checkbox>
             <IconButton
               variant="ghost"
               size="sm"
-              aria-label={"Remove " + t.title}
-              onClick={() => remove(t)}
+              aria-label={t("Remove ") + taskTitle(task)}
+              onClick={() => remove(task)}
             >
               <X />
             </IconButton>
@@ -158,15 +167,15 @@ function List() {
         }}
       >
         <Input
-          aria-label="New task"
-          placeholder="Add a task"
+          aria-label={t("New task")}
+          placeholder={t("Add a task")}
           value={title}
           onChange={(e) => edit(e.target.value)}
         />
         <IconButton
           type="submit"
           disabled={!title.trim()}
-          aria-label="Add task"
+          aria-label={t("Add task")}
         >
           <Plus />
         </IconButton>
@@ -186,6 +195,7 @@ function chime(ctx: AudioContext) {
   note.stop(now + 1.4);
 }
 function Timer() {
+  const t = useText();
   const [clock, set] = useState<typeof initial>(
     () => JSON.parse(localStorage.getItem(clockKey) ?? "null") ?? initial,
   );
@@ -236,16 +246,16 @@ function Timer() {
     adjust(Math.round(next));
   }
   const label = playing
-    ? "Pause"
+    ? t("Pause")
     : seconds && seconds < minutes * 60
-      ? "Resume"
-      : "Start";
+      ? t("Resume")
+      : t("Start");
   return (
     <section className="timer" data-running={playing}>
       <div
         className="dial"
         role="slider"
-        aria-label="Focus duration in minutes"
+        aria-label={t("Focus duration in minutes")}
         aria-disabled={playing}
         aria-valuemin={1}
         aria-valuemax={60}
@@ -298,12 +308,12 @@ function Timer() {
         <div className="readout">
           <span className="stamp" key={playing ? "run" : label}>
             {playing
-              ? "Focusing"
+              ? t("Focusing")
               : !seconds
-                ? "Complete"
+                ? t("Complete")
                 : seconds === minutes * 60
-                  ? "Focus"
-                  : "Paused"}
+                  ? t("Focus")
+                  : t("Paused")}
           </span>
           <FlipClock seconds={seconds} />
           <div aria-hidden="true" className="grip" />
@@ -329,7 +339,7 @@ function Timer() {
           </span>
         </Button>
         <IconButton
-          aria-label="Reset timer"
+          aria-label={t("Reset timer")}
           onClick={() => {
             adjust(minutes);
             reset((n) => n + 1);
@@ -351,17 +361,18 @@ function Timer() {
           toggle(v);
         }}
       >
-        End chime
+        {t("End chime")}
       </Switch>
     </section>
   );
 }
 export function Desk() {
+  const t = useText();
   return (
     <main className="desk">
       <div className="instrument">
         <Timer />
-        <Toast.Provider label="Desk notifications">
+        <Toast.Provider label={t("Desk notifications")}>
           <List />
         </Toast.Provider>
       </div>

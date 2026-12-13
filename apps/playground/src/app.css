@@ -630,12 +630,6 @@ dialog nav a {
     width: 96%;
     gap: 5px;
   }
-  header .finder {
-    display: none;
-  }
-  header .themes {
-    margin-left: auto;
-  }
   header .views a {
     padding: 5px;
     font-size: 12px;
@@ -647,10 +641,17 @@ dialog nav a {
     color: var(--blue, var(--vyksa-focus));
   }
 }
-@media (max-width: 350px) {
-  header .brand {
-    display: none;
-  }
+.translation {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: normal;
+  font-weight: 400;
+  margin-top: 4px;
+}
+.hero .translation {
+  font-size: 16px;
 }
 
 .finder kbd:before {
@@ -660,4 +661,61 @@ dialog nav a {
 .usage pre:focus-visible {
   outline: 2px solid var(--vyksa-focus);
   outline-offset: -2px;
+}
+
+.language {
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  height: 35px;
+  width: 40px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.language:hover {
+  background: var(--fill);
+}
+@media (max-width: 840px) {
+  header .wrap {
+    gap: 8px;
+  }
+  header .views {
+    gap: 0;
+  }
+}
+@media (max-width: 700px) {
+  header .wrap {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 10px;
+  }
+  header .brand {
+    display: flex;
+  }
+  header .views {
+    order: 1;
+    flex-basis: 100%;
+    justify-content: space-around;
+  }
+  header .finder {
+    display: flex;
+  }
+  header .themes {
+    margin-left: 0;
+  }
+}
+@media (max-width: 380px) {
+  header .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  header .brand svg {
+    margin: 0;
+  }
+  .toolbar h2 {
+    font-size: 16px;
+  }
+  .controls {
+    flex-wrap: wrap;
+  }
 }

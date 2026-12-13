@@ -1,9 +1,11 @@
+import { useText } from "../language";
 import { useState } from "react";
 import { Card, ColorPicker, Slider, Stack, Button, Flex } from "@vyksa/ui";
 export default function Pigment() {
+  const t = useText();
   const [color, set] = useState("#c34f26"),
     [amount, adjust] = useState(80),
-    [message, show] = useState("Copy CSS");
+    [message, show] = useState("copy");
   const swatches = Array.from({ length: 9 }, (_, i) => {
     const ratio = (Math.abs(i - 4) * amount) / 400;
     const rgb = color
@@ -28,22 +30,22 @@ export default function Pigment() {
       <Card>
         <Stack>
           <ColorPicker
-            label="Base pigment"
+            label={t("Base pigment")}
             value={color}
             onValueChange={(v) => {
               set(v);
-              show("Copy CSS");
+              show("copy");
             }}
           />
           <Slider
-            label="Mix strength"
+            label={t("Mix strength")}
             unit="%"
             min={10}
             max={100}
             value={amount}
             onValueChange={(v) => {
               adjust(v);
-              show("Copy CSS");
+              show("copy");
             }}
           />
           <Flex justifyContent="space-between">
@@ -56,10 +58,10 @@ export default function Pigment() {
                       .toString(16)
                       .padStart(6, "0"),
                 );
-                show("Copy CSS");
+                show("copy");
               }}
             >
-              Shuffle
+              {t("Shuffle")}
             </Button>
             <Button
               onClick={async () => {
@@ -74,13 +76,17 @@ export default function Pigment() {
                         .join("\n") +
                       "\n}",
                   );
-                  show("Copied");
+                  show("copied");
                 } catch {
-                  show("Copy failed");
+                  show("failed");
                 }
               }}
             >
-              {message}
+              {message === "copy"
+                ? t("Copy CSS")
+                : message === "copied"
+                  ? t("Copied")
+                  : t("Copy failed")}
             </Button>
           </Flex>
         </Stack>

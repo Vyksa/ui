@@ -1,3 +1,4 @@
+import { useText } from "../language";
 import { useState } from "react";
 import {
   Card,
@@ -10,20 +11,29 @@ import {
   IconButton,
 } from "@vyksa/ui";
 import { Plus, X } from "lucide-react";
-const money = (cents: number) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(
-    cents / 100,
-  );
+
 export default function Ledger() {
+  const t = useText();
+  const money = (cents: number) =>
+    new Intl.NumberFormat(t("en-US"), {
+      style: "currency",
+      currency: "USD",
+    }).format(cents / 100);
   const [budget, set] = useState(1800);
+  const samples = [
+    t("Rent"),
+    t("Groceries"),
+    t("Train pass"),
+    t("Books"),
+    t("Coffee"),
+    t("Cinema"),
+  ];
   const [rows, update] = useState(
-    ["Rent", "Groceries", "Train pass", "Books", "Coffee", "Cinema"].map(
-      (item, id) => ({
-        item,
-        id,
-        cents: [85000, 16980, 8000, 4200, 525, 1650][id],
-      }),
-    ),
+    samples.map((item, id) => ({
+      item,
+      id,
+      cents: [85000, 16980, 8000, 4200, 525, 1650][id],
+    })),
   );
   const total = rows.reduce((sum, r) => sum + r.cents, 0);
   const ratio = budget ? Math.min(1, total / (budget * 100)) : 1;
@@ -31,7 +41,7 @@ export default function Ledger() {
     <div className="split-app">
       <Stack>
         <div className="balance">
-          <span>Available this month</span>
+          <span>{t("Available this month")}</span>
           <strong>{money(budget * 100 - total)}</strong>
           <div
             className="ring-chart"
@@ -43,11 +53,11 @@ export default function Ledger() {
             <b>{Math.round(ratio * 100)}%</b>
           </div>
           <Flex justifyContent="space-between">
-            <span>Spent</span>
+            <span>{t("Spent")}</span>
             <b>{money(total)}</b>
           </Flex>
         </div>
-        <Field label="Monthly limit · USD">
+        <Field label={t("Monthly limit · USD")}>
           <Input
             type="number"
             min={0}
@@ -58,7 +68,7 @@ export default function Ledger() {
       </Stack>
       <Card>
         <Stack>
-          <Text variant="heading">Expenses</Text>
+          <Text variant="heading">{t("Expenses")}</Text>
           <form
             className="line-form"
             onSubmit={(e) => {
@@ -79,8 +89,8 @@ export default function Ledger() {
           >
             <Input
               name="item"
-              aria-label="Expense"
-              placeholder="Expense"
+              aria-label={t("Expense")}
+              placeholder={t("Expense")}
               required
             />
             <Input
@@ -88,37 +98,37 @@ export default function Ledger() {
               type="number"
               min=".01"
               step=".01"
-              aria-label="Amount"
+              aria-label={t("Amount")}
               placeholder="$0.00"
               required
             />
             <IconButton
               type="submit"
               variant="primary"
-              aria-label="Add expense"
+              aria-label={t("Add expense")}
             >
               <Plus />
             </IconButton>
           </form>
           <DataTable
-            label="Expenses"
+            label={t("Expenses")}
             rows={rows}
             rowKey={(r) => r.id}
             columns={[
-              { label: "Item", value: (r) => r.item },
+              { label: t("Item"), value: (r) => samples[r.id] ?? r.item },
               {
-                label: "Amount",
+                label: t("Amount"),
                 value: (r) => r.cents,
                 render: (r) => money(r.cents),
               },
               {
-                label: "Remove",
+                label: t("Remove"),
                 value: (r) => r.id,
                 render: (r) => (
                   <IconButton
                     variant="ghost"
                     size="sm"
-                    aria-label={"Remove " + r.item}
+                    aria-label={t("Remove ") + (samples[r.id] ?? r.item)}
                     onClick={() => update(rows.filter((x) => x !== r))}
                   >
                     <X />

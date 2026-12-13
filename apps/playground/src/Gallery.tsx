@@ -1,3 +1,4 @@
+import { useText } from "./language";
 import { lazy, Suspense, useState } from "react";
 import { Button, Card, Stack, Text, Flex } from "@vyksa/ui";
 import { ArrowUpRight, ArrowLeft, Code2 } from "lucide-react";
@@ -197,16 +198,18 @@ function Print({ index }: { index: number }) {
   );
 }
 export default function Gallery({ route }: { route: string }) {
+  const t = useText();
   const index = demos.findIndex(([name]) => route === "#Examples/" + name);
   const [source, toggle] = useState(false);
   const App = components[index];
   if (!App)
     return (
       <main className="wrap gallery">
-        <h1>Examples</h1>
+        <h1>{t("Examples")}</h1>
         <p>
-          Ten working interfaces built with Vyksa UI. Sample data resets when
-          you leave, except in Journal.
+          {t(
+            "Ten working interfaces built with Vyksa UI. Sample data resets when you leave, except in Journal.",
+          )}
         </p>
         <div className="posters">
           {demos.map(([name, title, , bg, ink], i) => (
@@ -216,8 +219,8 @@ export default function Gallery({ route }: { route: string }) {
                   <Print index={i} />
                 </div>
                 <Flex alignItems="center">
-                  <strong>{name}</strong>
-                  <Text variant="caption">{title}</Text>
+                  <strong>{t(name)}</strong>
+                  <Text variant="caption">{t(title)}</Text>
                   <ArrowUpRight size={16} />
                 </Flex>
               </Card>
@@ -233,7 +236,7 @@ export default function Gallery({ route }: { route: string }) {
       <div className="between">
         <a href="#Examples" className="back">
           <ArrowLeft size={15} />
-          All examples
+          {t("All examples")}
         </a>
         <Button
           variant="secondary"
@@ -242,26 +245,27 @@ export default function Gallery({ route }: { route: string }) {
           aria-pressed={source}
         >
           <Code2 />
-          Source
+          {t("Source")}
         </Button>
       </div>
-      <h1>{name}</h1>
+      <h1>{t(name)}</h1>
       <p>
-        {title} · {description}
+        {t(title)} · {t(description)}
       </p>
       <div hidden={source} className="example-app">
-        <Suspense fallback={<p>Loading…</p>}>
+        <Suspense fallback={<p>{t("Loading…")}</p>}>
           <App />
         </Suspense>
       </div>
       {source && (
         <Stack>
           <Text>
-            Import @vyksa/ui/styles.css and the shared gallery.css styles
-            alongside this component.
+            {t(
+              "Import @vyksa/ui/styles.css and the shared gallery.css styles alongside this component.",
+            )}
           </Text>
           <Usage code={snippet} />
-          <Text variant="heading">Gallery styles</Text>
+          <Text variant="heading">{t("Gallery styles")}</Text>
           <Usage code={styles} />
         </Stack>
       )}

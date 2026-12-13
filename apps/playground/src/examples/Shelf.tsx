@@ -1,3 +1,4 @@
+import { useText } from "../language";
 import { useState } from "react";
 import {
   Input,
@@ -7,15 +8,17 @@ import {
   SegmentedControl,
   EmptyState,
 } from "@vyksa/ui";
-const books = [
-  ["The Waves", "Virginia Woolf", "#235967"],
-  ["Siddhartha", "Hermann Hesse", "#b64925"],
-  ["Walden", "Henry D. Thoreau", "#425038"],
-  ["The Trial", "Franz Kafka", "#4f375a"],
-  ["Persuasion", "Jane Austen", "#82642f"],
-  ["The Odyssey", "Homer", "#374969"],
-];
+
 export default function Shelf() {
+  const t = useText();
+  const books = [
+    [t("The Waves"), t("Virginia Woolf"), "#235967"],
+    [t("Siddhartha"), t("Hermann Hesse"), "#b64925"],
+    [t("Walden"), t("Henry D. Thoreau"), "#425038"],
+    [t("The Trial"), t("Franz Kafka"), "#4f375a"],
+    [t("Persuasion"), t("Jane Austen"), "#82642f"],
+    [t("The Odyssey"), t("Homer"), "#374969"],
+  ];
   const [saved, mark] = useState([1, 4]),
     [filter, set] = useState("All"),
     [query, search] = useState("");
@@ -29,16 +32,19 @@ export default function Shelf() {
       <Grid columns="repeat(auto-fit,minmax(min(240px,100%),1fr))">
         <Input
           type="search"
-          aria-label="Find a book"
-          placeholder="Title or author"
+          aria-label={t("Find a book")}
+          placeholder={t("Title or author")}
           value={query}
           onChange={(e) => search(e.target.value)}
         />
         <SegmentedControl
-          label="Collection"
+          label={t("Collection")}
           value={filter}
           onValueChange={set}
-          items={["All", "Read"].map((value) => ({ value, label: value }))}
+          items={["All", "Read"].map((value) => ({
+            value,
+            label: value === "All" ? t("All") : t("Read"),
+          }))}
         />
       </Grid>
       <Grid columns="repeat(auto-fit,minmax(min(140px,100%),1fr))" gap={22}>
@@ -48,7 +54,10 @@ export default function Shelf() {
           return (
             <Stack key={i}>
               <div className="book" style={{ backgroundColor: b[2] }}>
-                <small>NO. 0{i + 1}</small>
+                <small>
+                  {t("NO. 0")}
+                  {i + 1}
+                </small>
                 <strong>{b[0]}</strong>
                 <i style={{ transform: "rotate(" + i * 31 + "deg)" }} />
                 <span>{b[1]}</span>
@@ -61,13 +70,13 @@ export default function Shelf() {
                   mark(done ? saved.filter((n) => n !== i) : [...saved, i])
                 }
               >
-                {done ? "Finished" : "Mark read"}
+                {done ? t("Finished") : t("Mark read")}
               </Button>
             </Stack>
           );
         })}
       </Grid>
-      {!shown.length && <EmptyState title="No books found" />}
+      {!shown.length && <EmptyState title={t("No books found")} />}
     </Stack>
   );
 }

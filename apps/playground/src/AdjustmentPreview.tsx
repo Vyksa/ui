@@ -1,3 +1,4 @@
+import { useText } from "./language";
 import { useState } from "react";
 import { Card, SegmentedControl, Select, Slider, Switch } from "@vyksa/ui";
 import { Usage } from "./ControlPreview";
@@ -22,6 +23,7 @@ export function AdjustmentPreview({
   name: Adjustment;
   inline?: boolean;
 }) {
+  const t = useText();
   const [disabled, disable] = useState(false);
   const [marks, mark] = useState(true);
   const [step, setStep] = useState(5);
@@ -30,14 +32,20 @@ export function AdjustmentPreview({
   const [locked, lock] = useState(false);
   const isSelect = name === "Select";
   const labels = isSelect ? reminders : periods.slice(0, four ? 4 : 3);
-  const items = options(labels).map((item, i) =>
-    locked && i === 0 ? { ...item, disabled: true } : item,
-  );
+  const items = labels.map((value, i) => ({
+    value,
+    label: t(value),
+    ...(locked && i === 0 ? { disabled: true } : {}),
+  }));
   const disabledAttr = disabled ? " disabled" : "";
   const initial = isSelect ? (empty ? undefined : reminders[2]) : periods[1];
   const code =
     name === "Slider"
-      ? '<Slider label="Focus duration" unit=" min"\n  min={0} max={60} step={' +
+      ? '<Slider label="' +
+        t("Focus duration") +
+        '" unit="' +
+        t(" min") +
+        '"\n  min={0} max={60} step={' +
         step +
         "} defaultValue={30}\n  marks={" +
         marks +
@@ -47,7 +55,7 @@ export function AdjustmentPreview({
       : "<" +
         name +
         ' label="' +
-        (isSelect ? "Reminder" : "Calendar view") +
+        (isSelect ? t("Reminder") : t("Calendar view")) +
         '"' +
         (initial ? ' defaultValue="' + initial + '"' : "") +
         disabledAttr +
@@ -70,8 +78,8 @@ export function AdjustmentPreview({
       {name === "Slider" ? (
         <Slider
           key={step}
-          label="Focus duration"
-          unit=" min"
+          label={t("Focus duration")}
+          unit={t(" min")}
           min={0}
           max={60}
           step={step}
@@ -82,7 +90,7 @@ export function AdjustmentPreview({
       ) : isSelect ? (
         <Select
           key={String(empty)}
-          label="Reminder"
+          label={t("Reminder")}
           items={items}
           defaultValue={initial}
           disabled={disabled}
@@ -90,7 +98,7 @@ export function AdjustmentPreview({
       ) : (
         <SegmentedControl
           key={String(four) + String(locked)}
-          label="Calendar view"
+          label={t("Calendar view")}
           items={items}
           defaultValue={initial}
           disabled={disabled}
@@ -107,9 +115,9 @@ export function AdjustmentPreview({
           {name === "Slider" ? (
             <>
               <div className="choice-set">
-                <span>Step</span>
+                <span>{t("Step")}</span>
                 <SegmentedControl
-                  label="Step"
+                  label={t("Step")}
                   items={options(["1", "5", "10"])}
                   value={String(step)}
                   onValueChange={(v) => setStep(Number(v))}
@@ -120,7 +128,7 @@ export function AdjustmentPreview({
                 checked={marks}
                 onCheckedChange={mark}
               >
-                Scale marks
+                {t("Scale marks")}
               </Switch>
             </>
           ) : (
@@ -131,7 +139,7 @@ export function AdjustmentPreview({
                   checked={empty}
                   onCheckedChange={clear}
                 >
-                  Start empty
+                  {t("Start empty")}
                 </Switch>
               ) : (
                 <Switch
@@ -139,7 +147,7 @@ export function AdjustmentPreview({
                   checked={four}
                   onCheckedChange={expand}
                 >
-                  Include year
+                  {t("Include year")}
                 </Switch>
               )}
               <Switch
@@ -147,7 +155,7 @@ export function AdjustmentPreview({
                 checked={locked}
                 onCheckedChange={lock}
               >
-                Disable first option
+                {t("Disable first option")}
               </Switch>
             </>
           )}
@@ -156,7 +164,7 @@ export function AdjustmentPreview({
             checked={disabled}
             onCheckedChange={disable}
           >
-            Disabled
+            {t("Disabled")}
           </Switch>
         </div>
       </Card>

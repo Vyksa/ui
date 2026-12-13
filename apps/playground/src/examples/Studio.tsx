@@ -1,3 +1,4 @@
+import { useText } from "../language";
 import { useState } from "react";
 import {
   Card,
@@ -13,31 +14,33 @@ import {
 } from "@vyksa/ui";
 import { ArrowRight, ArrowLeft, Plus } from "lucide-react";
 export default function Studio() {
+  const t = useText();
+  const samples = [
+    t("Sketch lamp profiles"),
+    t("Source oak veneer"),
+    t("Build 1:5 model"),
+    t("Check dimensions"),
+    t("Prepare workshop"),
+    t("Approve palette"),
+  ];
   const [cards, set] = useState(
-    [
-      "Sketch lamp profiles",
-      "Source oak veneer",
-      "Build 1:5 model",
-      "Check dimensions",
-      "Prepare workshop",
-      "Approve palette",
-    ].map((name, i) => ({ name, id: i, lane: i % 3 })),
+    samples.map((name, i) => ({ name, id: i, lane: i % 3 })),
   );
   return (
     <Stack>
       <Flex alignItems="center">
-        <Text variant="heading">Spring collection</Text>
+        <Text variant="heading">{t("Spring collection")}</Text>
         <Badge>
           {cards.filter((c) => c.lane === 2).length} / {cards.length}
         </Badge>
       </Flex>
       <Progress
-        label="Finished"
+        label={t("Finished")}
         max={cards.length}
         value={cards.filter((c) => c.lane === 2).length}
       />
       <Grid gap={18} columns="repeat(auto-fit,minmax(min(250px,100%),1fr))">
-        {["Queue", "In progress", "Done"].map((label, i) => (
+        {[t("Queue"), t("In progress"), t("Done")].map((label, i) => (
           <div key={label} className="lane">
             <Stack>
               <strong>{label}</strong>
@@ -49,11 +52,15 @@ export default function Studio() {
                       <Text variant="caption">
                         ST–{String(c.id + 1).padStart(2, "0")}
                       </Text>
-                      <strong>{c.name}</strong>
+                      <strong>{samples[c.id] ?? c.name}</strong>
                       <Flex alignItems="center" gap={6}>
                         <Avatar
                           size={28}
-                          name={["Jun Li", "Ana Costa", "Mika Ito"][c.id % 3]}
+                          name={
+                            [t("Jun Li"), t("Ana Costa"), t("Mika Ito")][
+                              c.id % 3
+                            ]
+                          }
                         />
                         <div style={{ flex: 1 }} />
                         {[-1, 1].map((n) => (
@@ -61,7 +68,8 @@ export default function Studio() {
                             key={n}
                             size="sm"
                             aria-label={
-                              (n > 0 ? "Advance " : "Return ") + c.name
+                              (n > 0 ? t("Advance ") : t("Return ")) +
+                              (samples[c.id] ?? c.name)
                             }
                             disabled={i + n < 0 || i + n > 2}
                             onClick={() =>
@@ -92,12 +100,12 @@ export default function Studio() {
                 }}
               >
                 <Input
-                  placeholder="New task"
-                  aria-label={"Task in " + label}
+                  placeholder={t("New task")}
+                  aria-label={t("Task in ") + label}
                   name="item"
                   required
                 />
-                <IconButton aria-label={"Add to " + label} type="submit">
+                <IconButton aria-label={t("Add to ") + label} type="submit">
                   <Plus />
                 </IconButton>
               </form>

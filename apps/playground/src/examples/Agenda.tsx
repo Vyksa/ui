@@ -1,3 +1,4 @@
+import { useText } from "../language";
 import { useState } from "react";
 import {
   Calendar,
@@ -20,11 +21,18 @@ const today = [
   String(now.getDate()).padStart(2, "0"),
 ].join("-");
 export default function Agenda() {
+  const t = useText();
   const [day, pick] = useState(today),
     [time, at] = useState<string | null>("14:30");
+  const samples = [
+    t("Morning run"),
+    t("Studio check-in"),
+    t("Dinner with Milo"),
+  ];
   const [events, set] = useState(
-    ["Morning run", "Studio check-in", "Dinner with Milo"].map((title, i) => ({
+    samples.map((title, i) => ({
       title,
+      sample: i,
       day,
       time: ["07:30", "10:00", "18:30"][i],
       done: i === 0,
@@ -38,26 +46,29 @@ export default function Agenda() {
       <Stack>
         <Card>
           <Calendar
-            label="Schedule"
+            label={t("Schedule")}
             value={day}
             onValueChange={(v) => v && pick(v)}
           />
         </Card>
         <Button variant="secondary" onClick={() => pick(today)}>
-          Today
+          {t("Today")}
         </Button>
       </Stack>
       <Card>
         <Stack>
           <Flex alignItems="center" justifyContent="space-between">
             <Text variant="heading">
-              {new Date(day + "T12:00").toLocaleDateString("en-US", {
+              {new Date(day + "T12:00").toLocaleDateString(t("en-US"), {
                 weekday: "long",
                 month: "short",
                 day: "numeric",
               })}
             </Text>
-            <Badge>{list.length} events</Badge>
+            <Badge>
+              {t("Events: ")}
+              {list.length}
+            </Badge>
           </Flex>
           {list.map((e, i) => (
             <div className="event" key={i}>
@@ -68,11 +79,13 @@ export default function Agenda() {
                   set(events.map((x) => (x === e ? { ...e, done } : x)))
                 }
               >
-                <span className={e.done ? "task done" : "task"}>{e.title}</span>
+                <span className={e.done ? "task done" : "task"}>
+                  {samples[e.sample] ?? e.title}
+                </span>
               </Checkbox>
             </div>
           ))}
-          {!list.length && <EmptyState title="A clear day" />}
+          {!list.length && <EmptyState title={t("A clear day")} />}
           <form
             className="event-form"
             onSubmit={(e) => {
@@ -81,7 +94,7 @@ export default function Agenda() {
                 new FormData(e.currentTarget).get("title"),
               ).trim();
               if (title && time) {
-                set([...events, { day, time, title, done: false }]);
+                set([...events, { day, time, title, sample: -1, done: false }]);
                 (
                   e.currentTarget.elements.namedItem(
                     "title",
@@ -90,15 +103,19 @@ export default function Agenda() {
               }
             }}
           >
-            <TimePicker label="Start time" value={time} onValueChange={at} />
+            <TimePicker
+              label={t("Start time")}
+              value={time}
+              onValueChange={at}
+            />
             <Input
-              aria-label="Event name"
+              aria-label={t("Event name")}
               name="title"
-              placeholder="Event name"
+              placeholder={t("Event name")}
               required
             />
             <Button type="submit" disabled={!time}>
-              Add event
+              {t("Add event")}
             </Button>
           </form>
         </Stack>

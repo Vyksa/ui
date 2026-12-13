@@ -1,3 +1,4 @@
+import { Language, useRussian, useText } from "./language";
 import { lazy, Suspense } from "react";
 import {
   Catalog,
@@ -30,6 +31,7 @@ import {
   Settings2,
 } from "lucide-react";
 import {
+  I18nProvider,
   Button,
   IconButton,
   Switch,
@@ -42,22 +44,16 @@ import {
 } from "@vyksa/ui";
 import "@vyksa/ui/styles.css";
 import "./app.css";
-const examples = {
-  Checkbox: "<Checkbox defaultChecked>Review budget</Checkbox>",
-  Switch: "<Switch defaultChecked>Daily reminders</Switch>",
-  Card: "<Card>Today’s tasks</Card>",
-  Separator: "<Separator />",
-  Tooltip:
-    '<Tooltip content="Settings">\n  <IconButton aria-label="Settings"><Settings2 /></IconButton>\n</Tooltip>',
-};
+
 function Tasks() {
+  const t = useText();
   const [done, set] = useState([true, false, false]);
   return (
     <div className="stack choices">
       {[
-        "Review monthly budget",
-        "Plan the week",
-        "Book a dentist appointment",
+        t("Review monthly budget"),
+        t("Plan the week"),
+        t("Book a dentist appointment"),
       ].map((task, i) => (
         <Checkbox
           key={task}
@@ -71,6 +67,7 @@ function Tasks() {
   );
 }
 function Demo({ name }: { name: Name }) {
+  const t = useText();
   const [saved, save] = useState(false);
   const [active, toggle] = useState<string[]>([]);
   switch (name) {
@@ -89,18 +86,18 @@ function Demo({ name }: { name: Name }) {
       return (
         <div className="actions">
           <Button
-            aria-label="Add task"
+            aria-label={t("Add task")}
             aria-pressed={saved}
             onClick={() => save(!saved)}
           >
             <span className="swap" aria-hidden="true">
               <span>
                 <Plus />
-                Add task
+                {t("Add task")}
               </span>
               <span>
                 <Check />
-                Added
+                {t("Added")}
               </span>
             </span>
           </Button>
@@ -109,7 +106,7 @@ function Demo({ name }: { name: Name }) {
             onClick={() => save(false)}
             disabled={!saved}
           >
-            Undo
+            {t("Undo")}
           </Button>
         </div>
       );
@@ -123,7 +120,7 @@ function Demo({ name }: { name: Name }) {
           }).map(([label, Icon]) => (
             <IconButton
               key={label}
-              aria-label={label}
+              aria-label={t(label)}
               aria-pressed={active.includes(label)}
               variant={active.includes(label) ? "primary" : "secondary"}
               onClick={() =>
@@ -144,9 +141,9 @@ function Demo({ name }: { name: Name }) {
     case "Switch":
       return (
         <div className="stack choices">
-          {["Daily reminders", "Calendar sync", "Weekend alerts"].map(
+          {[t("Daily reminders"), t("Calendar sync"), t("Weekend alerts")].map(
             (label, i) => (
-              <Switch className="setting" key={label} defaultChecked={i !== 1}>
+              <Switch className="setting" key={i} defaultChecked={i !== 1}>
                 {label}
               </Switch>
             ),
@@ -156,21 +153,21 @@ function Demo({ name }: { name: Name }) {
     case "Input":
       return (
         <label>
-          Task name
-          <Input placeholder="Add a task" />
+          {t("Task name")}
+          <Input placeholder={t("Add a task")} />
         </label>
       );
     case "Textarea":
       return (
         <label>
-          Notes
-          <Textarea placeholder="Add a description…" rows={2} />
+          {t("Notes")}
+          <Textarea placeholder={t("Add a description…")} rows={2} />
         </label>
       );
     case "Card":
       return (
         <Card>
-          <strong>Today’s tasks</strong>
+          <strong>{t("Today’s tasks")}</strong>
           <Separator />
           <Tasks />
         </Card>
@@ -178,9 +175,9 @@ function Demo({ name }: { name: Name }) {
     case "Separator":
       return (
         <div>
-          Upcoming
+          {t("Upcoming")}
           <Separator />
-          Completed
+          {t("Completed")}
         </div>
       );
     case "Tooltip":
@@ -191,9 +188,9 @@ function Demo({ name }: { name: Name }) {
             "Add event": CalendarDays,
             Delete: Trash2,
           }).map(([label, Icon]) => (
-            <Tooltip content={label} key={label}>
+            <Tooltip content={t(label)} key={label}>
               <IconButton
-                aria-label={label}
+                aria-label={t(label)}
                 aria-pressed={active.includes(label)}
                 variant={active.includes(label) ? "primary" : "secondary"}
                 onClick={() => toggle(active.includes(label) ? [] : [label])}
@@ -207,6 +204,14 @@ function Demo({ name }: { name: Name }) {
   }
 }
 function Details({ name }: { name: Name }) {
+  const t = useText();
+  const examples = {
+    Checkbox: `<Checkbox defaultChecked>${t("Review budget")}</Checkbox>`,
+    Switch: `<Switch defaultChecked>${t("Daily reminders")}</Switch>`,
+    Card: `<Card>${t("Today’s tasks")}</Card>`,
+    Separator: `<Separator />`,
+    Tooltip: `<Tooltip content="${t("Settings")}">\n  <IconButton aria-label="${t("Settings")}"><Settings2 /></IconButton>\n</Tooltip>`,
+  };
   if (
     name === "Dialog" ||
     name === "Popover" ||
@@ -227,7 +232,7 @@ function Details({ name }: { name: Name }) {
   return (
     <>
       <Card>
-        <h2>Preview</h2>
+        <h2>{t("Preview")}</h2>
         <Demo name={name} />
       </Card>
       <Usage code={examples[name as keyof typeof examples]} />
@@ -264,7 +269,31 @@ function getPage() {
 const speeds = ["Quick", "Balanced", "Relaxed"];
 const themes = { light: Sun, system: Monitor, dark: Moon };
 const Gallery = lazy(() => import("./Gallery"));
-function App() {
+function Playground() {
+  const [language, setLanguage] = useState<"en" | "ru">(() =>
+    localStorage.vyksaLanguage === "ru" ? "ru" : "en",
+  );
+  useLayoutEffect(() => {
+    document.documentElement.lang = language;
+    document.title =
+      "Vyksa UI · " + (language === "ru" ? "Песочница" : "Playground");
+    localStorage.vyksaLanguage = language;
+  }, [language]);
+  return (
+    <Language.Provider value={language}>
+      <I18nProvider locale={language === "ru" ? "ru-RU" : "en-US"}>
+        <App changeLanguage={setLanguage} />
+      </I18nProvider>
+    </Language.Provider>
+  );
+}
+function App({
+  changeLanguage,
+}: {
+  changeLanguage: (language: "en" | "ru") => void;
+}) {
+  const ru = useRussian();
+  const t = useText();
   const [route, navigate] = useState(location.hash);
   const gallery = route === "#Examples" || route.startsWith("#Examples/");
 
@@ -280,7 +309,9 @@ function App() {
   );
   const dialog = useRef<HTMLDialogElement>(null);
   const filtered = names.filter((name) =>
-    name.toLowerCase().includes(query.trim().toLowerCase()),
+    [name, t(name)].some((label) =>
+      label.toLowerCase().includes(query.trim().toLowerCase()),
+    ),
   );
   function open() {
     search("");
@@ -294,7 +325,10 @@ function App() {
       window.scrollTo(0, 0);
     };
     const shortcut = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      if (
+        (e.metaKey || e.ctrlKey) &&
+        (e.key.toLowerCase() === "k" || e.code === "KeyK")
+      ) {
         e.preventDefault();
         open();
       }
@@ -330,22 +364,35 @@ function App() {
           </a>
           <div className="views">
             <a aria-current={desk ? "page" : undefined} href="#Desk">
-              Desk
+              {t("Desk")}
             </a>
             <a
               aria-current={!desk && !gallery ? "page" : undefined}
               href="#Overview"
             >
-              Components
+              {t("Components")}
             </a>
             <a href="#Examples" aria-current={gallery ? "page" : undefined}>
-              Examples
+              {t("Examples")}
             </a>
           </div>
-          <button className="finder" onClick={open} aria-label="Find component">
+          <button
+            className="finder"
+            onClick={open}
+            aria-label={t("Find component")}
+          >
             <Search size={16} />
-            <span>Find component</span>
+            <span>{t("Find component")}</span>
             <kbd aria-hidden data-shortcut="⌘ K" />
+          </button>
+          <button
+            className="language"
+            lang={ru ? "en" : "ru"}
+            aria-label={ru ? "Switch to English" : "Переключить на русский"}
+            title={ru ? "English" : "Русский"}
+            onClick={() => changeLanguage(ru ? "en" : "ru")}
+          >
+            {ru ? "EN" : "RU"}
           </button>
           <div
             className="segment themes"
@@ -355,13 +402,13 @@ function App() {
               } as React.CSSProperties
             }
           >
-            {Object.entries(themes).map(([t, Icon]) => (
+            {Object.entries(themes).map(([mode, Icon]) => (
               <button
-                key={t}
-                aria-label={t + " theme"}
-                title={t}
-                aria-pressed={theme === t}
-                onClick={() => choose(t)}
+                key={mode}
+                aria-label={t(mode + " theme")}
+                title={t(mode)}
+                aria-pressed={theme === mode}
+                onClick={() => choose(mode)}
               >
                 <Icon size={16} />
               </button>
@@ -371,7 +418,7 @@ function App() {
       </header>
       <dialog
         ref={dialog}
-        aria-label="Find component"
+        aria-label={t("Find component")}
         onClick={(e) => {
           if (e.target === dialog.current) dialog.current.close();
         }}
@@ -380,7 +427,7 @@ function App() {
           <Input
             autoFocus
             type="search"
-            aria-label="Search components"
+            aria-label={t("Search components")}
             value={query}
             onChange={(e) => search(e.target.value)}
             onKeyDown={(e) => {
@@ -389,10 +436,10 @@ function App() {
                 dialog.current?.close();
               }
             }}
-            placeholder="Search components"
+            placeholder={t("Search components")}
           />
           <IconButton
-            aria-label="Close"
+            aria-label={t("Close")}
             variant="ghost"
             onClick={() => dialog.current?.close()}
           >
@@ -406,17 +453,18 @@ function App() {
               <a key={n} href={"#" + n} onClick={() => dialog.current?.close()}>
                 <Icon size={17} />
                 {n}
+                {ru && <small>{t(n)}</small>}
               </a>
             );
           })}
-          {!filtered.length && <p>No components found</p>}
+          {!filtered.length && <p>{t("No components found")}</p>}
         </nav>
       </dialog>
       <div hidden={!desk}>
         <Desk />
       </div>
       {gallery && (
-        <Suspense fallback={<p>Loading…</p>}>
+        <Suspense fallback={<p>{t("Loading…")}</p>}>
           <Gallery route={route} key={route} />
         </Suspense>
       )}
@@ -427,20 +475,21 @@ function App() {
             {page ? (
               <a className="back" href="#Overview">
                 <ArrowLeft size={15} />
-                Playground
+                {t("Playground")}
               </a>
             ) : (
               <div className="eyebrow">
                 <i />
-                Component library
+                {t("Component library")}
               </div>
             )}
             <h1 className={(page?.length ?? 0) > 10 ? "long-title" : undefined}>
-              {page ?? "Playground"}
+              {page ?? t("Playground")}
+              {ru && page && <small className="translation">{t(page)}</small>}
             </h1>
             <div className="controls">
               <Waves size={17} />
-              Motion
+              {t("Motion")}
               <div
                 className="segment speeds"
                 style={{ "--index": pace } as React.CSSProperties}
@@ -451,7 +500,7 @@ function App() {
                     onClick={() => changePace(i)}
                     aria-pressed={pace === i}
                   >
-                    {speed}
+                    {t(speed)}
                   </button>
                 ))}
               </div>
@@ -459,7 +508,7 @@ function App() {
           </section>
           <div className="between toolbar">
             <h2>
-              {page ? "Component" : "Components"}
+              {page ? t("Component") : t("Components")}
               {!page && <small>{names.length}</small>}
             </h2>
             <Switch
@@ -467,7 +516,7 @@ function App() {
               checked={compact}
               onCheckedChange={density}
             >
-              Compact
+              {t("Compact")}
             </Switch>
           </div>
           {page ? (
@@ -503,4 +552,4 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(<Playground />);

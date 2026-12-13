@@ -1,3 +1,4 @@
+import { exampleSource, useText, useRussian } from "./language";
 import { useState, type CSSProperties } from "react";
 import { Star, Check, Copy, Plus } from "lucide-react";
 import { Button, IconButton, Input, Textarea, Card, Switch } from "@vyksa/ui";
@@ -45,12 +46,14 @@ function Choices<T extends string>({
   );
 }
 
-export function Usage({ code }: { code: string }) {
+export function Usage({ code: source }: { code: string }) {
+  const code = exampleSource(source, useRussian());
+  const t = useText();
   const [status, set] = useState("Copy");
   return (
     <Card className="usage">
       <div className="between">
-        <strong>Usage</strong>
+        <strong>{t("Usage")}</strong>
         <Button
           className="copy"
           size="sm"
@@ -65,10 +68,10 @@ export function Usage({ code }: { code: string }) {
           }}
         >
           {status === "Copied" ? <Check /> : <Copy />}
-          {status}
+          {t(status)}
         </Button>
       </div>
-      <pre role="group" tabIndex={0} aria-label="Example code">
+      <pre role="group" tabIndex={0} aria-label={t("Example code")}>
         {code}
       </pre>
     </Card>
@@ -76,6 +79,7 @@ export function Usage({ code }: { code: string }) {
 }
 
 export function ControlPreview({ name }: { name: Control }) {
+  const t = useText();
   const [variant, setVariant] = useState<(typeof variants)[number]>(
     name === "IconButton" ? "secondary" : "primary",
   );
@@ -91,8 +95,9 @@ export function ControlPreview({ name }: { name: Control }) {
     "aria-pressed": pressed,
     onClick: () => press(!pressed),
   };
-  const label = name === "Input" ? "Task name" : "Notes";
-  const placeholder = name === "Input" ? "Add a task" : "Add a description…";
+  const label = name === "Input" ? t("Task name") : t("Notes");
+  const placeholder =
+    name === "Input" ? t("Add a task") : t("Add a description…");
   const field = {
     disabled,
     placeholder,
@@ -117,14 +122,20 @@ export function ControlPreview({ name }: { name: Control }) {
         "const [pressed, setPressed] = useState(false)",
         "",
         "<" + name + " " + attrs,
-        '  aria-label="' + (name === "Button" ? "Add task" : "Favorite") + '"',
+        '  aria-label="' +
+          (name === "Button" ? t("Add task") : t("Favorite")) +
+          '"',
         "  aria-pressed={pressed} onClick={() => setPressed(!pressed)}>",
         name === "Button" ? "  {pressed ? <Check /> : <Plus />}" : "  <Star />",
         ...(name === "Button"
           ? [
               '  <span style={{ display: "grid" }}>',
-              '    <span style={{ gridArea: "1/1", opacity: pressed ? 0 : 1 }}>Add task</span>',
-              '    <span style={{ gridArea: "1/1", opacity: pressed ? 1 : 0 }}>Added</span>',
+              '    <span style={{ gridArea: "1/1", opacity: pressed ? 0 : 1 }}>' +
+                t("Add task") +
+                "</span>",
+              '    <span style={{ gridArea: "1/1", opacity: pressed ? 1 : 0 }}>' +
+                t("Added") +
+                "</span>",
               "  </span>",
             ]
           : []),
@@ -138,7 +149,9 @@ export function ControlPreview({ name }: { name: Control }) {
           fieldAttrs +
           (name === "Textarea" ? " rows={3}" : "") +
           " />",
-        invalid ? '  <span id="feedback">This field is required.</span>' : "",
+        invalid
+          ? '  <span id="feedback">' + t("This field is required.") + "</span>"
+          : "",
         "</label>",
       ]
         .filter(Boolean)
@@ -148,20 +161,20 @@ export function ControlPreview({ name }: { name: Control }) {
       <Card className="workbench">
         <div className="stage">
           {name === "Button" ? (
-            <Button {...action} aria-label="Add task">
+            <Button {...action} aria-label={t("Add task")}>
               <span className="swap" aria-hidden="true">
                 <span>
                   <Plus />
-                  Add task
+                  {t("Add task")}
                 </span>
                 <span>
                   <Check />
-                  Added
+                  {t("Added")}
                 </span>
               </span>
             </Button>
           ) : name === "IconButton" ? (
-            <IconButton {...action} aria-label="Favorite">
+            <IconButton {...action} aria-label={t("Favorite")}>
               <Star />
             </IconButton>
           ) : (
@@ -173,7 +186,7 @@ export function ControlPreview({ name }: { name: Control }) {
                 <Textarea {...field} rows={3} />
               )}
               <span id="feedback" aria-live="polite">
-                {invalid ? "This field is required." : ""}
+                {invalid ? t("This field is required.") : ""}
               </span>
             </label>
           )}
@@ -182,13 +195,13 @@ export function ControlPreview({ name }: { name: Control }) {
           {isAction ? (
             <>
               <Choices
-                label="Variant"
+                label={t("Variant")}
                 items={variants}
                 value={variant}
                 change={setVariant}
               />
               <Choices
-                label="Size"
+                label={t("Size")}
                 items={sizes}
                 value={size}
                 change={setSize}
@@ -200,7 +213,7 @@ export function ControlPreview({ name }: { name: Control }) {
               checked={invalid}
               onCheckedChange={flag}
             >
-              Invalid
+              {t("Invalid")}
             </Switch>
           )}
           <Switch
@@ -208,7 +221,7 @@ export function ControlPreview({ name }: { name: Control }) {
             checked={disabled}
             onCheckedChange={disable}
           >
-            Disabled
+            {t("Disabled")}
           </Switch>
         </div>
       </Card>

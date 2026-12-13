@@ -1,7 +1,8 @@
+import { useText } from "../language";
 import { useEffect, useRef, useState } from "react";
 import { Button, Slider, Toggle, Stack, Flex } from "@vyksa/ui";
 import { Play, Square } from "lucide-react";
-const tracks = ["Kick", "Rim", "Hat", "Bass"];
+
 const pattern = [
   [0, 4],
   [2, 6],
@@ -9,6 +10,8 @@ const pattern = [
   [0, 3, 4, 7],
 ];
 export default function Pulse() {
+  const t = useText();
+  const tracks = [t("Kick"), t("Rim"), t("Hat"), t("Bass")];
   const [notes, set] = useState(pattern),
     [bpm, tempo] = useState(104),
     [run, start] = useState(false),
@@ -75,7 +78,7 @@ export default function Pulse() {
     <section className="synth">
       <Stack gap={24}>
         <Flex justifyContent="space-between" alignItems="center">
-          <b>PULSE / 08</b>
+          <b>{t("PULSE / 08")}</b>
           <Button
             onClick={() => {
               ctx.current ??= new AudioContext();
@@ -90,12 +93,12 @@ export default function Pulse() {
             {run ? (
               <>
                 <Square />
-                Stop
+                {t("Stop")}
               </>
             ) : (
               <>
                 <Play />
-                Play
+                {t("Play")}
               </>
             )}
           </Button>
@@ -113,7 +116,7 @@ export default function Pulse() {
               {Array.from({ length: 8 }, (_, i) => (
                 <Toggle
                   key={i}
-                  aria-label={label + " beat " + (i + 1)}
+                  aria-label={label + t(" beat ") + (i + 1)}
                   data-hot={i === step}
                   pressed={notes[j].includes(i)}
                   onPressedChange={(on) =>
@@ -133,19 +136,19 @@ export default function Pulse() {
           ))}
         </div>
         <Slider
-          label="Tempo"
+          label={t("Tempo")}
           min={60}
           max={180}
           value={bpm}
-          unit=" BPM"
+          unit={t(" BPM")}
           onValueChange={tempo}
         />
         <Flex>
           <Button variant="secondary" onClick={() => set(pattern)}>
-            Restore groove
+            {t("Restore groove")}
           </Button>
           <Button variant="ghost" onClick={() => set(tracks.map(() => []))}>
-            Clear
+            {t("Clear")}
           </Button>
         </Flex>
       </Stack>

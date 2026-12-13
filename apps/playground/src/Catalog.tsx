@@ -1,9 +1,11 @@
+import { useText, useRussian } from "./language";
 import { useState, type ReactNode } from "react";
 import { Card, Tabs, Stack, Text, Button, Grid } from "@vyksa/ui";
 import { ArrowUpRight } from "lucide-react";
 import { Usage } from "./ControlPreview";
 import * as recipes from "./Recipes";
 import source from "./Recipes.tsx?raw";
+import descriptions from "./descriptions.ru.json";
 import reference from "./reference.json";
 export type ComponentName = keyof typeof reference;
 export const groups = {
@@ -105,19 +107,21 @@ export function Documentation({
   name: ComponentName;
   children?: ReactNode;
 }) {
+  const t = useText();
+  const ru = useRussian();
   const info = reference[name];
   return (
     <Tabs
-      label={name + " documentation"}
+      label={ru ? "Документация " + name : name + " documentation"}
       items={[
         {
           value: "demo",
-          label: "Preview",
+          label: t("Preview"),
           content: children ?? <Recipe name={name} index={1} />,
         },
         {
           value: "examples",
-          label: "Examples",
+          label: t("Examples"),
           content: (
             <Stack>
               {[1, 2, 3].map((i) => (
@@ -132,7 +136,7 @@ export function Documentation({
           content: (
             <Card>
               <Stack>
-                <Text>{info.description}</Text>
+                <Text>{ru ? descriptions[name] : info.description}</Text>
                 {info.entries.map((p) => (
                   <div className="property" key={p.name}>
                     <strong>
@@ -143,7 +147,7 @@ export function Documentation({
                   </div>
                 ))}
                 <Text variant="caption">
-                  * Required. Standard native attributes are abbreviated.
+                  {t("* Required. Standard native attributes are abbreviated.")}
                 </Text>
               </Stack>
             </Card>
@@ -158,6 +162,8 @@ export function Catalog({
 }: {
   render: (name: ComponentName) => ReactNode;
 }) {
+  const t = useText();
+  const ru = useRussian();
   const [category, set] = useState("All");
   return (
     <>
@@ -170,7 +176,7 @@ export function Catalog({
             onClick={() => set(g)}
             variant={category === g ? "primary" : "ghost"}
           >
-            {g}
+            {t(g)}
           </Button>
         ))}
       </div>
@@ -185,7 +191,10 @@ export function Catalog({
             <Card key={name}>
               <h2>
                 <a href={"#" + name}>
-                  {name}
+                  <span>
+                    {name}
+                    {ru && <small className="translation">{t(name)}</small>}
+                  </span>
                   <ArrowUpRight size={17} />
                 </a>
               </h2>
@@ -198,6 +207,7 @@ export function Catalog({
   );
 }
 function Foundations() {
+  const t = useText();
   return (
     <Stack>
       <Grid>
@@ -218,12 +228,16 @@ function Foundations() {
       </Grid>
       <Card>
         <Stack>
-          <Text variant="heading">Typography and motion</Text>
-          <Text>System type · 14px body · 13px caption · 20px heading</Text>
+          <Text variant="heading">{t("Typography and motion")}</Text>
+          <Text>
+            {t("System type · 14px body · 13px caption · 20px heading")}
+          </Text>
           <Text variant="number">0123456789</Text>
-          <Text>4px spacing scale · 8px and 14px corners · 255ms Relaxed</Text>
+          <Text>
+            {t("4px spacing scale · 8px and 14px corners · 255ms Relaxed")}
+          </Text>
           <Text variant="caption">
-            Lucide icons use currentColor and a 2px stroke by default.
+            {t("Lucide icons use currentColor and a 2px stroke by default.")}
           </Text>
         </Stack>
       </Card>

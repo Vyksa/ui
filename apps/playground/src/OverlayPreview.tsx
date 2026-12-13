@@ -1,3 +1,4 @@
+import { useText } from "./language";
 import { useState } from "react";
 import {
   Button,
@@ -21,30 +22,22 @@ import {
 import { Usage } from "./ControlPreview";
 
 type Overlay = "Dialog" | "Popover" | "DropdownMenu" | "Toast";
-const examples = {
-  Dialog:
-    "<Dialog.Root>\n  <Dialog.Trigger render={<Button>Open</Button>} />\n  <Dialog.Content>\n    <Dialog.Title>Changes saved</Dialog.Title>\n    <Dialog.Description>Your list is up to date.</Dialog.Description>\n    <Dialog.Close render={<Button>Done</Button>} />\n  </Dialog.Content>\n</Dialog.Root>",
-  Popover:
-    "<Popover.Root>\n  <Popover.Trigger render={<Button>Reminders</Button>} />\n  <Popover.Content>\n    <Popover.Title>Notifications</Popover.Title>\n    <Switch>Daily reminders</Switch>\n  </Popover.Content>\n</Popover.Root>",
-  DropdownMenu:
-    '<DropdownMenu.Root>\n  <DropdownMenu.Trigger render={<Button>Sort</Button>} />\n  <DropdownMenu.Content>\n    <DropdownMenu.Item onClick={() => setSort("date")}>Due date</DropdownMenu.Item>\n    <DropdownMenu.Item onClick={() => setSort("title")}>Title</DropdownMenu.Item>\n  </DropdownMenu.Content>\n</DropdownMenu.Root>',
-  Toast:
-    'function Notify() {\n  const { add } = Toast.useManager()\n  return <Button onClick={() => add({ title: "Changes saved" })}>Notify</Button>\n}\n\n<Toast.Provider><Notify /></Toast.Provider>',
-};
+
 function Notify({ lasting }: { lasting: boolean }) {
+  const t = useText();
   const { add } = Toast.useManager();
   return (
     <Button
       onClick={() =>
         add({
-          title: "Changes saved",
-          description: "Your list is up to date.",
+          title: t("Changes saved"),
+          description: t("Your list is up to date."),
           timeout: lasting ? 0 : 4500,
         })
       }
     >
       <Save />
-      Show toast
+      {t("Show toast")}
     </Button>
   );
 }
@@ -55,6 +48,13 @@ export function OverlayPreview({
   name: Overlay;
   inline?: boolean;
 }) {
+  const t = useText();
+  const examples = {
+    Dialog: `<Dialog.Root>\n  <Dialog.Trigger render={<Button>${t("Open")}</Button>} />\n  <Dialog.Content>\n    <Dialog.Title>${t("Changes saved")}</Dialog.Title>\n    <Dialog.Description>${t("Your list is up to date.")}</Dialog.Description>\n    <Dialog.Close render={<Button>${t("Done")}</Button>} />\n  </Dialog.Content>\n</Dialog.Root>`,
+    Popover: `<Popover.Root>\n  <Popover.Trigger render={<Button>${t("Reminders")}</Button>} />\n  <Popover.Content>\n    <Popover.Title>${t("Notifications")}</Popover.Title>\n    <Switch>${t("Daily reminders")}</Switch>\n  </Popover.Content>\n</Popover.Root>`,
+    DropdownMenu: `<DropdownMenu.Root>\n  <DropdownMenu.Trigger render={<Button>${t("Sort")}</Button>} />\n  <DropdownMenu.Content>\n    <DropdownMenu.Item onClick={() => setSort("date")}>${t("Due date")}</DropdownMenu.Item>\n    <DropdownMenu.Item onClick={() => setSort("title")}>${t("Title")}</DropdownMenu.Item>\n  </DropdownMenu.Content>\n</DropdownMenu.Root>`,
+    Toast: `function Notify() {\n  const { add } = Toast.useManager()\n  return <Button onClick={() => add({ title: "${t("Changes saved")}" })}>${t("Notify")}</Button>\n}\n\n<Toast.Provider><Notify /></Toast.Provider>`,
+  };
   const [alternate, set] = useState(false);
   const [open, show] = useState(false);
   const [title, rename] = useState("Personal");
@@ -67,7 +67,7 @@ export function OverlayPreview({
       <Dialog.Root
         open={open}
         onOpenChange={(v) => {
-          edit(title);
+          edit(title === "Personal" ? t(title) : title);
           show(v);
         }}
       >
@@ -75,14 +75,14 @@ export function OverlayPreview({
           render={
             <Button>
               <Pencil />
-              Rename list
+              {t("Rename list")}
             </Button>
           }
         />
         <Dialog.Content>
-          <Dialog.Title>Rename list</Dialog.Title>
+          <Dialog.Title>{t("Rename list")}</Dialog.Title>
           <Dialog.Description>
-            Give this sample list a new name.
+            {t("Give this sample list a new name.")}
           </Dialog.Description>
           <form
             className="rename"
@@ -95,17 +95,17 @@ export function OverlayPreview({
             }}
           >
             <Input
-              aria-label="List name"
+              aria-label={t("List name")}
               maxLength={32}
               value={draft}
               onChange={(e) => edit(e.target.value)}
             />
             <div className="row">
               <Dialog.Close
-                render={<Button variant="secondary">Cancel</Button>}
+                render={<Button variant="secondary">{t("Cancel")}</Button>}
               />
               <Button type="submit" disabled={!draft.trim()}>
-                Save
+                {t("Save")}
               </Button>
             </div>
           </form>
@@ -117,26 +117,26 @@ export function OverlayPreview({
           render={
             <Button variant="secondary">
               <SlidersHorizontal />
-              Reminders
+              {t("Reminders")}
             </Button>
           }
         />
         <Popover.Content side={alternate ? "top" : "bottom"}>
-          <Popover.Title>Notifications</Popover.Title>
+          <Popover.Title>{t("Notifications")}</Popover.Title>
           <div className="overlay-options">
             <Switch
               className="setting"
               checked={daily}
               onCheckedChange={remind}
             >
-              Daily reminders
+              {t("Daily reminders")}
             </Switch>
             <Switch
               className="setting"
               checked={weekly}
               onCheckedChange={summary}
             >
-              Weekly summary
+              {t("Weekly summary")}
             </Switch>
           </div>
         </Popover.Content>
@@ -146,7 +146,7 @@ export function OverlayPreview({
         <DropdownMenu.Trigger
           render={
             <Button variant="secondary">
-              Sort by
+              {t("Sort by")}
               <ChevronDown />
             </Button>
           }
@@ -154,16 +154,16 @@ export function OverlayPreview({
         <DropdownMenu.Content align={alternate ? "end" : "start"}>
           {Object.entries({ "Due date": CalendarDays, Title: ArrowDownAZ }).map(
             ([label, Icon]) => (
-              <DropdownMenu.Item key={label} onClick={() => order(label)}>
+              <DropdownMenu.Item key={t(label)} onClick={() => order(label)}>
                 <Icon />
-                {label}
+                {t(label)}
                 {sort === label && <Check style={{ marginLeft: "auto" }} />}
               </DropdownMenu.Item>
             ),
           )}
           <DropdownMenu.Separator />
           <DropdownMenu.Item onClick={() => order("Manual")}>
-            Manual order
+            {t("Manual order")}
             {sort === "Manual" && <Check style={{ marginLeft: "auto" }} />}
           </DropdownMenu.Item>
         </DropdownMenu.Content>
@@ -177,7 +177,13 @@ export function OverlayPreview({
     <div className="overlay-example">
       {preview}
       {name === "Dialog" || name === "DropdownMenu" ? (
-        <span aria-live="polite">{name === "Dialog" ? title : sort}</span>
+        <span aria-live="polite">
+          {name === "Dialog"
+            ? title === "Personal"
+              ? t(title)
+              : title
+            : t(sort)}
+        </span>
       ) : null}
     </div>
   );
@@ -193,7 +199,7 @@ export function OverlayPreview({
               onClick={() => rename("Personal")}
               disabled={title === "Personal"}
             >
-              Reset name
+              {t("Reset name")}
             </Button>
           ) : (
             <Switch
@@ -202,10 +208,10 @@ export function OverlayPreview({
               onCheckedChange={set}
             >
               {name === "Popover"
-                ? "Prefer above"
+                ? t("Prefer above")
                 : name === "DropdownMenu"
-                  ? "Align to end"
-                  : "Keep new toasts open"}
+                  ? t("Align to end")
+                  : t("Keep new toasts open")}
             </Switch>
           )}
         </div>

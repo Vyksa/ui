@@ -26,6 +26,8 @@ Open the URL Vite prints. The links below use its default port. If you get anoth
 | [Examples](http://localhost:5173/#Examples) | Run a complete app and inspect its source alongside the demo. |
 | [Desk](http://localhost:5173/#Desk) | Add a task, start a focus session and try the end chime. |
 
+Use **RU** or **EN** in the header to switch the entire playground between Russian and English. The browser remembers your choice. In Russian, component search accepts both Russian names and API identifiers.
+
 The playground works without a backend. Desk, Journal and playground preferences use browser storage. The other nine apps keep temporary state while mounted. Use sample data and expect a fresh browser profile to start with the defaults.
 
 ## Installation
