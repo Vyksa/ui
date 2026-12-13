@@ -1,7 +1,30 @@
 import { createContext, useContext } from "react";
 import russian from "./ru.json";
 
-export const Language = createContext<"en" | "ru">("en");
+export type Language = "en" | "ru";
+export const Language = createContext<Language>("en");
+
+export function browserLanguage(preferences: readonly string[]): Language {
+  for (const tag of preferences) {
+    const language = tag.split("-")[0].toLowerCase();
+    if (language === "ru" || language === "en") return language;
+  }
+  return "en";
+}
+
+const preferenceKey = "vyksa.languagePreference";
+
+export function savedLanguage(): Language | null {
+  const saved = localStorage.getItem(preferenceKey);
+  if (saved === "en" || saved === "ru") return saved;
+  // The old playground automatically saved English. Only Russian required a click.
+  return localStorage.getItem("vyksaLanguage") === "ru" ? "ru" : null;
+}
+
+export function rememberLanguage(language: Language) {
+  localStorage.setItem(preferenceKey, language);
+}
+
 export function useRussian() {
   return useContext(Language) === "ru";
 }

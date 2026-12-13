@@ -1,4 +1,11 @@
-import { Language, useRussian, useText } from "./language";
+import {
+  Language,
+  browserLanguage,
+  savedLanguage,
+  rememberLanguage,
+  useRussian,
+  useText,
+} from "./language";
 import { lazy, Suspense } from "react";
 import {
   Catalog,
@@ -269,20 +276,38 @@ function getPage() {
 const speeds = ["Quick", "Balanced", "Relaxed"];
 const themes = { light: Sun, system: Monitor, dark: Moon };
 const Gallery = lazy(() => import("./Gallery"));
-function Playground() {
-  const [language, setLanguage] = useState<"en" | "ru">(() =>
-    localStorage.vyksaLanguage === "ru" ? "ru" : "en",
+function detectLanguage() {
+  return browserLanguage(
+    navigator.languages?.length ? navigator.languages : [navigator.language],
   );
+}
+
+function Playground() {
+  const [preference, setPreference] = useState(savedLanguage);
+  const [detected, setDetected] = useState(detectLanguage);
+  const language = preference ?? detected;
+
+  useEffect(() => {
+    if (preference) return;
+    const update = () => setDetected(detectLanguage());
+    window.addEventListener("languagechange", update);
+    return () => window.removeEventListener("languagechange", update);
+  }, [preference]);
+
+  function changeLanguage(next: Language) {
+    setPreference(next);
+    rememberLanguage(next);
+  }
+
   useLayoutEffect(() => {
     document.documentElement.lang = language;
     document.title =
       "Vyksa UI · " + (language === "ru" ? "Песочница" : "Playground");
-    localStorage.vyksaLanguage = language;
   }, [language]);
   return (
     <Language.Provider value={language}>
       <I18nProvider locale={language === "ru" ? "ru-RU" : "en-US"}>
-        <App changeLanguage={setLanguage} />
+        <App changeLanguage={changeLanguage} />
       </I18nProvider>
     </Language.Provider>
   );
@@ -290,7 +315,7 @@ function Playground() {
 function App({
   changeLanguage,
 }: {
-  changeLanguage: (language: "en" | "ru") => void;
+  changeLanguage: (language: Language) => void;
 }) {
   const ru = useRussian();
   const t = useText();

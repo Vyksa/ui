@@ -1,6 +1,12 @@
 import { afterEach, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { Language, exampleSource } from "./language";
+import {
+  Language,
+  browserLanguage,
+  savedLanguage,
+  rememberLanguage,
+  exampleSource,
+} from "./language";
 import { names, Documentation } from "./Catalog";
 import russian from "./ru.json";
 import descriptions from "./descriptions.ru.json";
@@ -64,4 +70,29 @@ it("switches journal samples while keeping the visitor's edits intact", () => {
   rerender(journal("en"));
   screen.getByDisplayValue("My text");
   localStorage.removeItem("vyksa.journal");
+});
+
+it("uses the first supported browser language and falls back to English", () => {
+  expect(browserLanguage(["ru-RU", "en"])).toBe("ru");
+  expect(browserLanguage(["de", "RU"])).toBe("ru");
+  expect(browserLanguage(["en-GB", "ru"])).toBe("en");
+  expect(browserLanguage(["ja", "fr-CA"])).toBe("en");
+  expect(browserLanguage([])).toBe("en");
+});
+
+it("distinguishes manual selections from the old automatic English default", () => {
+  try {
+    expect(savedLanguage()).toBeNull();
+    localStorage.setItem("vyksaLanguage", "en");
+    expect(savedLanguage()).toBeNull();
+    localStorage.setItem("vyksaLanguage", "ru");
+    expect(savedLanguage()).toBe("ru");
+    rememberLanguage("en");
+    expect(savedLanguage()).toBe("en");
+    rememberLanguage("ru");
+    expect(savedLanguage()).toBe("ru");
+  } finally {
+    localStorage.removeItem("vyksaLanguage");
+    localStorage.removeItem("vyksa.languagePreference");
+  }
 });
