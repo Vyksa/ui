@@ -2,13 +2,15 @@
 
 A React 19 component library for building tools like planners, dashboards and editors. Choose from **52 TypeScript components**, explore **156 runnable recipes**, or open one of **10 example apps** to see how the pieces work together.
 
-[Quick start](#quick-start) · [Installation](#installation) · [Recipes](#recipes) · [Component directory](#component-directory) · [Localization](#localization) · [Theming](#theming) · [Example apps](#example-apps) · [Accessibility](#accessibility) · [Development](#development) · [Troubleshooting](#troubleshooting)
+[Live playground](https://vyksa.github.io/ui/#Overview) · [Quick start](#quick-start) · [Installation](#installation) · [Recipes](#recipes) · [Component directory](#component-directory) · [Localization](#localization) · [Theming](#theming) · [Example apps](#example-apps) · [Accessibility](#accessibility) · [Development](#development) · [Troubleshooting](#troubleshooting)
 
 ![Vyksa UI playground showing the theme and density controls, category filters, calendar, date picker and time picker](docs/Overview.png)
 
 ## Quick start
 
-Use Node.js 24 and pnpm 11. The [workspace manifest](package.json) pins pnpm 11.25.0. Run the following in a terminal with Git installed.
+Open the [live playground](https://vyksa.github.io/ui/#Overview) to try the components in your browser.
+
+To run it locally, use Node.js 24 and pnpm 11. The [workspace manifest](package.json) pins pnpm 11.25.0. Run the following in a terminal with Git installed.
 
 ```sh
 git clone https://github.com/Vyksa/ui.git
@@ -17,14 +19,14 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the URL Vite prints. The links below use its default port. If you get another port, append the same fragment to your local URL.
+For local development, open the URL Vite prints. The links below open the published playground on GitHub Pages.
 
 | Start here | What to try |
 | --- | --- |
-| [Components](http://localhost:5173/#Overview) | Filter by category, switch themes, then compare compact and regular controls. |
-| [Select](http://localhost:5173/#Select) | Open **Preview**, try a recipe under **Examples**, then find the callback type under **API**. |
-| [Examples](http://localhost:5173/#Examples) | Run a complete app and inspect its source alongside the demo. |
-| [Desk](http://localhost:5173/#Desk) | Add a task, start a focus session and try the end chime. |
+| [Components](https://vyksa.github.io/ui/#Overview) | Filter by category, switch themes, then compare compact and regular controls. |
+| [Select](https://vyksa.github.io/ui/#Select) | Open **Preview**, try a recipe under **Examples**, then find the callback type under **API**. |
+| [Examples](https://vyksa.github.io/ui/#Examples) | Run a complete app and inspect its source alongside the demo. |
+| [Desk](https://vyksa.github.io/ui/#Desk) | Add a task, start a focus session and try the end chime. |
 
 The playground follows the first supported language in your browser preferences (Russian or English) and falls back to English. Choose **RU** or **EN** in the header to override this setting. The browser remembers your selection across visits. In Russian, component search accepts both Russian names and API identifiers.
 
@@ -100,7 +102,7 @@ The example keeps the chosen date when reminders are disabled. The clear action 
 
 ## Recipes
 
-Each example below assumes the stylesheet is already loaded. For three variations of every component, browse [Recipes.tsx](apps/playground/src/Recipes.tsx) or open the component's **Examples** tab locally.
+Each example below assumes the stylesheet is already loaded. For three variations of every component, browse [Recipes.tsx](apps/playground/src/Recipes.tsx) or open the component's **Examples** tab in the live playground.
 
 ### Choosing who owns state
 
@@ -309,7 +311,7 @@ Use a stable row identifier across sorts. Filtering, sorting and pagination oper
 
 ## Component directory
 
-Each component link opens its local playground page while `pnpm dev` is running. The source links work directly on GitHub. See the [package entry](packages/ui/src/index.tsx) for the public exports and the [generated reference](apps/playground/src/reference.json) for the playground's prop data.
+Each component link opens its live preview on GitHub Pages. The source links work directly on GitHub. See the [package entry](packages/ui/src/index.tsx) for the public exports and the [generated reference](apps/playground/src/reference.json) for the playground's prop data.
 
 ### Buttons and basic controls
 
@@ -317,15 +319,15 @@ Each component link opens its local playground page while `pnpm dev` is running.
 
 | Component | Usage |
 | --- | --- |
-| [Button](http://localhost:5173/#Button) | Primary action with a fixed outer edge. Set type to submit to submit a form. |
-| [IconButton](http://localhost:5173/#IconButton) | Square action. Supply an aria-label that describes the action. |
-| [Input](http://localhost:5173/#Input) | Native single-line input with an inset focus ring. Pair it with Field for errors. |
-| [Textarea](http://localhost:5173/#Textarea) | Multiline input with native rows, validation and vertical resizing. |
-| [Card](http://localhost:5173/#Card) | A padded surface for related content. Pass standard div props. |
-| [Separator](http://localhost:5173/#Separator) | Horizontal thematic break with token-based spacing. |
-| [Checkbox](http://localhost:5173/#Checkbox) | Labeled checkbox. Pass indeterminate for a partially selected group. |
-| [Switch](http://localhost:5173/#Switch) | Immediate on/off setting. Use checked and onCheckedChange for controlled mode. |
-| [Tooltip](http://localhost:5173/#Tooltip) | Short description shown on hover or keyboard focus. The trigger must forward its ref and props. |
+| [Button](https://vyksa.github.io/ui/#Button) | Primary action with a fixed outer edge. Set type to submit to submit a form. |
+| [IconButton](https://vyksa.github.io/ui/#IconButton) | Square action. Supply an aria-label that describes the action. |
+| [Input](https://vyksa.github.io/ui/#Input) | Native single-line input with an inset focus ring. Pair it with Field for errors. |
+| [Textarea](https://vyksa.github.io/ui/#Textarea) | Multiline input with native rows, validation and vertical resizing. |
+| [Card](https://vyksa.github.io/ui/#Card) | A padded surface for related content. Pass standard div props. |
+| [Separator](https://vyksa.github.io/ui/#Separator) | Horizontal thematic break with token-based spacing. |
+| [Checkbox](https://vyksa.github.io/ui/#Checkbox) | Labeled checkbox. Pass indeterminate for a partially selected group. |
+| [Switch](https://vyksa.github.io/ui/#Switch) | Immediate on/off setting. Use checked and onCheckedChange for controlled mode. |
+| [Tooltip](https://vyksa.github.io/ui/#Tooltip) | Short description shown on hover or keyboard focus. The trigger must forward its ref and props. |
 
 ### Sliders and choices
 
@@ -333,9 +335,9 @@ Each component link opens its local playground page while `pnpm dev` is running.
 
 | Component | Usage |
 | --- | --- |
-| [Slider](http://localhost:5173/#Slider) | Horizontal numeric control with optional engraved scale. Use onValueCommitted for costly updates. |
-| [SegmentedControl](http://localhost:5173/#SegmentedControl) | Radio group with a sliding indicator. Defaults to the first enabled option. |
-| [Select](http://localhost:5173/#Select) | Anchored choice list with typeahead. Use unique string values. An empty list disables the trigger. |
+| [Slider](https://vyksa.github.io/ui/#Slider) | Horizontal numeric control with optional engraved scale. Use onValueCommitted for costly updates. |
+| [SegmentedControl](https://vyksa.github.io/ui/#SegmentedControl) | Radio group with a sliding indicator. Defaults to the first enabled option. |
+| [Select](https://vyksa.github.io/ui/#Select) | Anchored choice list with typeahead. Use unique string values. An empty list disables the trigger. |
 
 ### Overlays and notifications
 
@@ -343,10 +345,10 @@ Each component link opens its local playground page while `pnpm dev` is running.
 
 | Component | Usage |
 | --- | --- |
-| [Dialog](http://localhost:5173/#Dialog) | Modal surface with focus containment. Compose Root, Trigger, Content, Title and Close. |
-| [Popover](http://localhost:5173/#Popover) | Nonmodal anchored content. Supply a Title or aria-label on Content. |
-| [DropdownMenu](http://localhost:5173/#DropdownMenu) | Keyboard-navigable action list. Item onClick runs the action and closes the menu by default. |
-| [Toast](http://localhost:5173/#Toast) | Wrap an area in Provider and call useManager in a descendant to add or close notifications. |
+| [Dialog](https://vyksa.github.io/ui/#Dialog) | Modal surface with focus containment. Compose Root, Trigger, Content, Title and Close. |
+| [Popover](https://vyksa.github.io/ui/#Popover) | Nonmodal anchored content. Supply a Title or aria-label on Content. |
+| [DropdownMenu](https://vyksa.github.io/ui/#DropdownMenu) | Keyboard-navigable action list. Item onClick runs the action and closes the menu by default. |
+| [Toast](https://vyksa.github.io/ui/#Toast) | Wrap an area in Provider and call useManager in a descendant to add or close notifications. |
 
 ### Layout and typography
 
@@ -354,13 +356,13 @@ Each component link opens its local playground page while `pnpm dev` is running.
 
 | Component | Usage |
 | --- | --- |
-| [Flex](http://localhost:5173/#Flex) | Flex row with a token-sized gap. Numeric spacing is in pixels. |
-| [Stack](http://localhost:5173/#Stack) | Vertical flow. Use gap to space siblings without margins. |
-| [Grid](http://localhost:5173/#Grid) | Equal columns or a custom CSS grid template. Defaults to responsive 220px tracks. |
-| [Container](http://localhost:5173/#Container) | Centered content region with a maximum inline size and built-in gutters. |
-| [ScrollArea](http://localhost:5173/#ScrollArea) | Bounded keyboard-scrollable region. Supply an accessible name via label. |
-| [ButtonGroup](http://localhost:5173/#ButtonGroup) | Groups related actions with a shared accessible name. |
-| [Text](http://localhost:5173/#Text) | Inline type scale for captions, body copy, headings and numeric readouts. |
+| [Flex](https://vyksa.github.io/ui/#Flex) | Flex row with a token-sized gap. Numeric spacing is in pixels. |
+| [Stack](https://vyksa.github.io/ui/#Stack) | Vertical flow. Use gap to space siblings without margins. |
+| [Grid](https://vyksa.github.io/ui/#Grid) | Equal columns or a custom CSS grid template. Defaults to responsive 220px tracks. |
+| [Container](https://vyksa.github.io/ui/#Container) | Centered content region with a maximum inline size and built-in gutters. |
+| [ScrollArea](https://vyksa.github.io/ui/#ScrollArea) | Bounded keyboard-scrollable region. Supply an accessible name via label. |
+| [ButtonGroup](https://vyksa.github.io/ui/#ButtonGroup) | Groups related actions with a shared accessible name. |
+| [Text](https://vyksa.github.io/ui/#Text) | Inline type scale for captions, body copy, headings and numeric readouts. |
 
 ### Form controls
 
@@ -368,12 +370,12 @@ Each component link opens its local playground page while `pnpm dev` is running.
 
 | Component | Usage |
 | --- | --- |
-| [Toggle](http://localhost:5173/#Toggle) | Pressable binary action. Set pressed for controlled use or defaultPressed for local state. |
-| [Field](http://localhost:5173/#Field) | Associates one text control with its label, hint and validation error. |
-| [RadioGroup](http://localhost:5173/#RadioGroup) | Keyboard-navigable single choice group with an optional form name. |
-| [Combobox](http://localhost:5173/#Combobox) | Search a list of unique strings and submit the selected item. |
-| [FileUpload](http://localhost:5173/#FileUpload) | OS file chooser. Pass onFiles to process the selected files locally. No upload is performed. |
-| [ColorPicker](http://localhost:5173/#ColorPicker) | Native color well with a live hex readout. Use six-digit hex values. |
+| [Toggle](https://vyksa.github.io/ui/#Toggle) | Pressable binary action. Set pressed for controlled use or defaultPressed for local state. |
+| [Field](https://vyksa.github.io/ui/#Field) | Associates one text control with its label, hint and validation error. |
+| [RadioGroup](https://vyksa.github.io/ui/#RadioGroup) | Keyboard-navigable single choice group with an optional form name. |
+| [Combobox](https://vyksa.github.io/ui/#Combobox) | Search a list of unique strings and submit the selected item. |
+| [FileUpload](https://vyksa.github.io/ui/#FileUpload) | OS file chooser. Pass onFiles to process the selected files locally. No upload is performed. |
+| [ColorPicker](https://vyksa.github.io/ui/#ColorPicker) | Native color well with a live hex readout. Use six-digit hex values. |
 
 ### Navigation
 
@@ -381,11 +383,11 @@ Each component link opens its local playground page while `pnpm dev` is running.
 
 | Component | Usage |
 | --- | --- |
-| [Tabs](http://localhost:5173/#Tabs) | Content sections with stable values. Arrow keys can focus disabled tabs for discovery, but cannot activate them. |
-| [NavigationMenu](http://localhost:5173/#NavigationMenu) | Horizontal route navigation that wraps at smaller sizes. |
-| [Sidebar](http://localhost:5173/#Sidebar) | Vertical navigation for a page or application section. |
-| [Breadcrumbs](http://localhost:5173/#Breadcrumbs) | Path to the current page. The final item is rendered as text. |
-| [Pagination](http://localhost:5173/#Pagination) | One-based pagination for a controlled page number. |
+| [Tabs](https://vyksa.github.io/ui/#Tabs) | Content sections with stable values. Arrow keys can focus disabled tabs for discovery, but cannot activate them. |
+| [NavigationMenu](https://vyksa.github.io/ui/#NavigationMenu) | Horizontal route navigation that wraps at smaller sizes. |
+| [Sidebar](https://vyksa.github.io/ui/#Sidebar) | Vertical navigation for a page or application section. |
+| [Breadcrumbs](https://vyksa.github.io/ui/#Breadcrumbs) | Path to the current page. The final item is rendered as text. |
+| [Pagination](https://vyksa.github.io/ui/#Pagination) | One-based pagination for a controlled page number. |
 
 ### Data and feedback
 
@@ -393,15 +395,15 @@ Each component link opens its local playground page while `pnpm dev` is running.
 
 | Component | Usage |
 | --- | --- |
-| [Badge](http://localhost:5173/#Badge) | Small inline status or category. |
-| [Avatar](http://localhost:5173/#Avatar) | Avatar with a stable size and initials fallback for failed or missing photos. |
-| [Table](http://localhost:5173/#Table) | Scrollable semantic table. Provide thead, tbody and an accessible name. |
-| [Accordion](http://localhost:5173/#Accordion) | Collapsible sections. Use unique string values and an array for defaultValue. |
-| [Alert](http://localhost:5173/#Alert) | Inline feedback. Use danger for urgent messages announced as alerts. |
-| [Progress](http://localhost:5173/#Progress) | Determinate progress with a bounded numeric value. |
-| [Spinner](http://localhost:5173/#Spinner) | Busy indicator for short operations. |
-| [Skeleton](http://localhost:5173/#Skeleton) | Decorative content placeholder. Set aria-busy on the enclosing region. |
-| [EmptyState](http://localhost:5173/#EmptyState) | Centered empty state with optional explanation and recovery action. |
+| [Badge](https://vyksa.github.io/ui/#Badge) | Small inline status or category. |
+| [Avatar](https://vyksa.github.io/ui/#Avatar) | Avatar with a stable size and initials fallback for failed or missing photos. |
+| [Table](https://vyksa.github.io/ui/#Table) | Scrollable semantic table. Provide thead, tbody and an accessible name. |
+| [Accordion](https://vyksa.github.io/ui/#Accordion) | Collapsible sections. Use unique string values and an array for defaultValue. |
+| [Alert](https://vyksa.github.io/ui/#Alert) | Inline feedback. Use danger for urgent messages announced as alerts. |
+| [Progress](https://vyksa.github.io/ui/#Progress) | Determinate progress with a bounded numeric value. |
+| [Spinner](https://vyksa.github.io/ui/#Spinner) | Busy indicator for short operations. |
+| [Skeleton](https://vyksa.github.io/ui/#Skeleton) | Decorative content placeholder. Set aria-busy on the enclosing region. |
+| [EmptyState](https://vyksa.github.io/ui/#EmptyState) | Centered empty state with optional explanation and recovery action. |
 
 ### Drawers, commands and interactive tables
 
@@ -409,10 +411,10 @@ Each component link opens its local playground page while `pnpm dev` is running.
 
 | Component | Usage |
 | --- | --- |
-| [CommandPalette](http://localhost:5173/#CommandPalette) | A searchable, controlled command dialog. Commands are matched by visible label. |
-| [DataTable](http://localhost:5173/#DataTable) | Client-side filtering, column sorting and pagination. The source rows are never mutated. |
-| [Drawer](http://localhost:5173/#Drawer) | Edge sheet sharing Dialog’s focus management, close actions and titles. |
-| [ContextMenu](http://localhost:5173/#ContextMenu) | Contextual actions opened by right click or long press. Include a keyboard-accessible alternative. |
+| [CommandPalette](https://vyksa.github.io/ui/#CommandPalette) | A searchable, controlled command dialog. Commands are matched by visible label. |
+| [DataTable](https://vyksa.github.io/ui/#DataTable) | Client-side filtering, column sorting and pagination. The source rows are never mutated. |
+| [Drawer](https://vyksa.github.io/ui/#Drawer) | Edge sheet sharing Dialog’s focus management, close actions and titles. |
+| [ContextMenu](https://vyksa.github.io/ui/#ContextMenu) | Contextual actions opened by right click or long press. Include a keyboard-accessible alternative. |
 
 ### Dates and times
 
@@ -420,10 +422,10 @@ Each component link opens its local playground page while `pnpm dev` is running.
 
 | Component | Usage |
 | --- | --- |
-| [Calendar](http://localhost:5173/#Calendar) | Inline monthly calendar with locale-aware keyboard navigation. |
-| [DatePicker](http://localhost:5173/#DatePicker) | A typed date field and an anchored calendar. min and max are inclusive. |
-| [DateRangePicker](http://localhost:5173/#DateRangePicker) | Start and end fields with an interactive range calendar. |
-| [TimePicker](http://localhost:5173/#TimePicker) | Keyboard-editable hours and minutes. Values use HH:mm in either display cycle. |
+| [Calendar](https://vyksa.github.io/ui/#Calendar) | Inline monthly calendar with locale-aware keyboard navigation. |
+| [DatePicker](https://vyksa.github.io/ui/#DatePicker) | A typed date field and an anchored calendar. min and max are inclusive. |
+| [DateRangePicker](https://vyksa.github.io/ui/#DateRangePicker) | Start and end fields with an interactive range calendar. |
+| [TimePicker](https://vyksa.github.io/ui/#TimePicker) | Keyboard-editable hours and minutes. Values use HH:mm in either display cycle. |
 
 ### Public TypeScript types
 
@@ -441,7 +443,7 @@ Import types from the same package root with `import type`. For example, a wrapp
 
 ## Localization
 
-Wrap the app or a subtree in [I18nProvider](http://localhost:5173/#I18nProvider). Change `locale` at runtime to switch languages.
+Wrap the app or a subtree in [I18nProvider](https://vyksa.github.io/ui/#I18nProvider). Change `locale` at runtime to switch languages.
 
 ```tsx
 import { I18nProvider, Combobox, DatePicker } from "@vyksa/ui";
@@ -531,20 +533,20 @@ After changing colors, inspect focus, selection, hover, pressed and disabled sta
 
 ![Desk with a 25-minute focus timer and a list of four tasks, one completed](docs/Desk.png)
 
-The [gallery](apps/playground/src/Gallery.tsx) contains ten more apps. Open a local demo with the playground running, or read its implementation on GitHub.
+The [gallery](apps/playground/src/Gallery.tsx) contains ten more apps. Try a live demo or read its implementation on GitHub.
 
-| Local demo | Try it | Source |
+| Live demo | Try it | Source |
 | --- | --- | --- |
-| [Ledger](http://localhost:5173/#Examples/Ledger) | Record an expense and filter transactions. | [Ledger.tsx](apps/playground/src/examples/Ledger.tsx) |
-| [Agenda](http://localhost:5173/#Examples/Agenda) | Pick a day and schedule an event. | [Agenda.tsx](apps/playground/src/examples/Agenda.tsx) |
-| [Studio](http://localhost:5173/#Examples/Studio) | Move a task across the board. | [Studio.tsx](apps/playground/src/examples/Studio.tsx) |
-| [Pulse](http://localhost:5173/#Examples/Pulse) | Edit the rhythm and press Play to enable audio. | [Pulse.tsx](apps/playground/src/examples/Pulse.tsx) |
-| [Shelf](http://localhost:5173/#Examples/Shelf) | Find a book and mark it as read. | [Shelf.tsx](apps/playground/src/examples/Shelf.tsx) |
-| [Habit](http://localhost:5173/#Examples/Habit) | Log a walk and check weekly progress. | [Habit.tsx](apps/playground/src/examples/Habit.tsx) |
-| [Voyage](http://localhost:5173/#Examples/Voyage) | Change the destination and dates. | [Voyage.tsx](apps/playground/src/examples/Voyage.tsx) |
-| [Pigment](http://localhost:5173/#Examples/Pigment) | Shuffle a palette and inspect its CSS. | [Pigment.tsx](apps/playground/src/examples/Pigment.tsx) |
-| [Invoice](http://localhost:5173/#Examples/Invoice) | Add a line and check the total before printing. | [Invoice.tsx](apps/playground/src/examples/Invoice.tsx) |
-| [Journal](http://localhost:5173/#Examples/Journal) | Create an entry and reload to check local saving. | [Journal.tsx](apps/playground/src/examples/Journal.tsx) |
+| [Ledger](https://vyksa.github.io/ui/#Examples/Ledger) | Record an expense and filter transactions. | [Ledger.tsx](apps/playground/src/examples/Ledger.tsx) |
+| [Agenda](https://vyksa.github.io/ui/#Examples/Agenda) | Pick a day and schedule an event. | [Agenda.tsx](apps/playground/src/examples/Agenda.tsx) |
+| [Studio](https://vyksa.github.io/ui/#Examples/Studio) | Move a task across the board. | [Studio.tsx](apps/playground/src/examples/Studio.tsx) |
+| [Pulse](https://vyksa.github.io/ui/#Examples/Pulse) | Edit the rhythm and press Play to enable audio. | [Pulse.tsx](apps/playground/src/examples/Pulse.tsx) |
+| [Shelf](https://vyksa.github.io/ui/#Examples/Shelf) | Find a book and mark it as read. | [Shelf.tsx](apps/playground/src/examples/Shelf.tsx) |
+| [Habit](https://vyksa.github.io/ui/#Examples/Habit) | Log a walk and check weekly progress. | [Habit.tsx](apps/playground/src/examples/Habit.tsx) |
+| [Voyage](https://vyksa.github.io/ui/#Examples/Voyage) | Change the destination and dates. | [Voyage.tsx](apps/playground/src/examples/Voyage.tsx) |
+| [Pigment](https://vyksa.github.io/ui/#Examples/Pigment) | Shuffle a palette and inspect its CSS. | [Pigment.tsx](apps/playground/src/examples/Pigment.tsx) |
+| [Invoice](https://vyksa.github.io/ui/#Examples/Invoice) | Add a line and check the total before printing. | [Invoice.tsx](apps/playground/src/examples/Invoice.tsx) |
+| [Journal](https://vyksa.github.io/ui/#Examples/Journal) | Create an entry and reload to check local saving. | [Journal.tsx](apps/playground/src/examples/Journal.tsx) |
 
 ## Accessibility
 
@@ -608,6 +610,8 @@ pnpm exec vite apps/playground/audit --host 127.0.0.1 --port 4215
 
 The [library build](packages/ui/vite.config.ts) emits ESM and CSS. TypeScript emits declarations alongside them. React, Base UI, React Aria Components, internationalized date utilities and Lucide are external to the library bundle. The [package manifest](packages/ui/package.json) distinguishes peers from runtime dependencies.
 
+The [Pages workflow](.github/workflows/pages.yml) publishes `apps/playground/dist` after pushes to `main` that change files outside Markdown and `docs/`. You can also run it manually from GitHub Actions.
+
 The [playground configuration](apps/playground/vite.config.ts) resolves the package to source during development. Production builds consume the distribution. This distinction matters when a new export works locally but is missing from a packed archive.
 
 ### Commands
@@ -651,7 +655,7 @@ pnpm contrast
 | Components render without styling | Import `@vyksa/ui/styles.css` once from an entry included in the page. Verify that your bundler loads CSS. |
 | The app cannot resolve the package | Build `packages/ui` before packing it. Inspect the archive for `dist/index.js`, `dist/index.d.ts` and `dist/styles.css`. |
 | The playground works but a consumer sees an older API | Rebuild, repack and update the consuming app's archive dependency. Development aliases read the source directly. |
-| A local demo link refuses to connect | Start `pnpm dev` and use the exact host and port Vite prints. Preserve the hash fragment. |
+| The local development server refuses connections | Start `pnpm dev` and use the exact host and port Vite prints. Preserve the hash fragment. |
 | A date appears on the wrong day | Keep date-only values as local calendar strings and check for UTC conversions in the parent app. |
 | Select cannot be opened | Inspect the items array. An empty list disables its trigger. |
 | A controlled field ignores edits | Update its value in the matching change handler. Check the [state table](#choosing-who-owns-state) for callback names. |
