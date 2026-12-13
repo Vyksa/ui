@@ -1,3 +1,4 @@
+import { useI18n } from "./I18n.js";
 import { useId } from "react";
 import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { Checkbox as C } from "@base-ui/react/checkbox";
@@ -192,13 +193,14 @@ export function Tooltip({
   content: ReactNode;
   side?: "top" | "bottom" | "left" | "right";
 }) {
+  const { messages } = useI18n();
   const id = useId();
   return (
     <T.Root>
       <T.Trigger aria-describedby={id} render={children} />
       <T.Portal keepMounted>
         <T.Positioner side={side} sideOffset={7} className={css.position}>
-          <div role="region" aria-label="Tooltip">
+          <div role="region" aria-label={messages.tooltip}>
             <T.Popup role="tooltip" id={id} className={css.tip}>
               {content}
             </T.Popup>

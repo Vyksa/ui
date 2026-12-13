@@ -1,8 +1,8 @@
 # Vyksa UI
 
-A React 19 component library for building tools like planners, dashboards and editors. Choose from **51 TypeScript components**, explore **153 runnable recipes**, or open one of **10 example apps** to see how the pieces work together.
+A React 19 component library for building tools like planners, dashboards and editors. Choose from **52 TypeScript components**, explore **156 runnable recipes**, or open one of **10 example apps** to see how the pieces work together.
 
-[Quick start](#quick-start) · [Installation](#installation) · [Recipes](#recipes) · [Component directory](#component-directory) · [Theming](#theming) · [Example apps](#example-apps) · [Accessibility](#accessibility) · [Development](#development) · [Troubleshooting](#troubleshooting)
+[Quick start](#quick-start) · [Installation](#installation) · [Recipes](#recipes) · [Component directory](#component-directory) · [Localization](#localization) · [Theming](#theming) · [Example apps](#example-apps) · [Accessibility](#accessibility) · [Development](#development) · [Troubleshooting](#troubleshooting)
 
 ![Vyksa UI playground showing the theme and density controls, category filters, calendar, date picker and time picker](docs/Overview.png)
 
@@ -436,6 +436,23 @@ Import types from the same package root with `import type`. For example, a wrapp
 | `NavigationProps` | Reuse link items and current location across navigation surfaces. |
 | `Column<Row>` | Type table value accessors and optional cell renderers. |
 | `Tone` | Use the shared `neutral`, `accent`, `success` and `danger` palette. |
+
+## Localization
+
+Wrap the app or a subtree in [I18nProvider](http://localhost:5173/#I18nProvider). Change `locale` at runtime to switch languages.
+
+```tsx
+import { I18nProvider, Combobox, DatePicker } from "@vyksa/ui";
+
+<I18nProvider locale="ru-RU">
+  <Combobox label="Город" items={["Выкса", "Москва", "Самара"]} />
+  <DatePicker label="Дата" defaultValue="2027-05-04" />
+</I18nProvider>
+```
+
+Vyksa uses Russian for `ru` and regional variants such as `ru-RU`, and English for other locales. Without a provider, React Aria uses the browser locale. Set an explicit locale for consistent server rendering. Dates, slider numbers and table sorting follow the locale. Date and time values keep their existing formats.
+
+The library translates built-in placeholders, empty results and accessibility labels. Supply your own translated labels, items and children, and set the page’s `lang` attribute. Explicit labels and placeholders take precedence.
 
 ## Theming
 

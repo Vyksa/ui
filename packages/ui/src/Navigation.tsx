@@ -1,3 +1,4 @@
+import { useI18n } from "./I18n.js";
 import type { ReactNode } from "react";
 import { Tabs as Base } from "@base-ui/react/tabs";
 import { ChevronRight, ChevronLeft } from "lucide-react";
@@ -149,11 +150,13 @@ export function Sidebar(props: NavigationProps) {
  */
 export function Breadcrumbs({
   items,
-  label = "Breadcrumbs",
+  label: customLabel,
 }: {
   items: readonly { label: string; href?: string }[];
   label?: string;
 }) {
+  const { messages } = useI18n();
+  const label = customLabel ?? messages.breadcrumbs;
   return (
     <nav aria-label={label} className={css.crumbs}>
       {items.map(({ label, href }, i) => (
@@ -188,19 +191,21 @@ export function Pagination({
   page,
   pages,
   onPageChange,
-  label = "Pagination",
+  label: customLabel,
 }: {
   page: number;
   pages: number;
   onPageChange: (page: number) => void;
   label?: string;
 }) {
+  const { messages } = useI18n();
+  const label = customLabel ?? messages.pagination;
   // Keep the focused arrow in the tab order when it reaches the page boundary.
   return (
     <nav className={css.pagination} aria-label={label}>
       <IconButton
         size="sm"
-        aria-label="Previous page"
+        aria-label={messages.previousPage}
         aria-disabled={page <= 1}
         onClick={() => {
           if (page > 1) onPageChange(page - 1);
@@ -213,7 +218,7 @@ export function Pagination({
       </span>
       <IconButton
         size="sm"
-        aria-label="Next page"
+        aria-label={messages.nextPage}
         aria-disabled={page >= pages}
         onClick={() => {
           if (page < pages) onPageChange(page + 1);

@@ -1948,5 +1948,20 @@
         "type": "12 | 24"
       }
     ]
+  },
+  "I18nProvider": {
+    "description": "Set the locale for nested controls. English and Russian include built-in translations.",
+    "entries": [
+      {
+        "name": "locale",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "children",
+        "required": true,
+        "type": "ReactNode"
+      }
+    ]
   }
 }

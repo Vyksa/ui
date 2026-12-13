@@ -1,3 +1,4 @@
+import { useI18n } from "./I18n.js";
 import {
   useId,
   useRef,
@@ -153,6 +154,7 @@ function SearchInput({
   placeholder: string;
   open: boolean;
 }) {
+  const { messages } = useI18n();
   const matches = C.useFilteredItems<string>();
   const expanded = open && matches.length > 0;
   return (
@@ -163,7 +165,7 @@ function SearchInput({
         placeholder={placeholder}
         className={controls.field}
       />
-      <C.Trigger aria-label="Show options" aria-expanded={expanded}>
+      <C.Trigger aria-label={messages.showOptions} aria-expanded={expanded}>
         <ChevronDown size={16} />
       </C.Trigger>
     </>
@@ -186,7 +188,7 @@ function SearchInput({
 export function Combobox({
   label,
   items,
-  placeholder = "Search…",
+  placeholder: customPlaceholder,
   ...props
 }: {
   label: string;
@@ -199,6 +201,8 @@ export function Combobox({
   defaultValue?: string | null;
   onValueChange?: (value: string | null) => void;
 }) {
+  const { locale, messages } = useI18n();
+  const placeholder = customPlaceholder ?? messages.search;
   // C.Popup isolates everything outside the list even with modal=false.
   // Keep the list nonmodal and dismiss it when focus leaves the input group.
   const actions = useRef<C.Root.Actions>(null);
@@ -221,6 +225,7 @@ export function Combobox({
   }, [open]);
   return (
     <C.Root<string>
+      locale={locale}
       items={items}
       {...props}
       actionsRef={actions}
@@ -246,10 +251,10 @@ export function Combobox({
             inert={!open}
             data-ending-style={!open ? "" : undefined}
             role="region"
-            aria-label={label + " suggestions"}
+            aria-label={messages.suggestions(label)}
             className={adjust.popup}
           >
-            <C.Empty className={css.empty}>No results</C.Empty>
+            <C.Empty className={css.empty}>{messages.noResults}</C.Empty>
             <C.List aria-label={label} className={adjust.list}>
               {(item: string) => (
                 <C.Item key={item} value={item} className={adjust.option}>

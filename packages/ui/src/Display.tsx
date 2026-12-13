@@ -1,3 +1,4 @@
+import { useI18n } from "./I18n.js";
 import {
   useEffect,
   useRef,
@@ -98,6 +99,7 @@ export function Avatar({
  * ```
  */
 export function Table({ className, ...props }: ComponentProps<"table">) {
+  const { messages } = useI18n();
   const viewport = useRef<HTMLDivElement>(null);
   const [overflow, setOverflow] = useState(false);
   useEffect(() => {
@@ -119,7 +121,7 @@ export function Table({ className, ...props }: ComponentProps<"table">) {
       tabIndex={overflow ? 0 : undefined}
       role={overflow ? "group" : undefined}
       aria-label={
-        overflow ? (props["aria-label"] ?? "Scrollable table") : undefined
+        overflow ? (props["aria-label"] ?? messages.scrollableTable) : undefined
       }
       aria-labelledby={overflow ? props["aria-labelledby"] : undefined}
     >
@@ -253,12 +255,14 @@ export function Progress({
  * ```
  */
 export function Spinner({
-  label = "Loading",
+  label: customLabel,
   size = 20,
 }: {
   label?: string;
   size?: number;
 }) {
+  const { messages } = useI18n();
+  const label = customLabel ?? messages.loading;
   return (
     <span
       className={css.spinner}

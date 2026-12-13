@@ -1,3 +1,4 @@
+import { useI18n } from "./I18n.js";
 import {
   useId,
   useState,
@@ -121,7 +122,7 @@ export const ContextMenu = {
   Item: DropdownMenu.Item,
   Separator: DropdownMenu.Separator,
   Content: ({ children }: { children: ReactNode }) => (
-    <M.Portal role="region" aria-label="Context actions">
+    <M.Portal role="region" aria-label={useI18n().messages.contextActions}>
       <M.Positioner className={overlay.position} collisionPadding={8}>
         <M.Popup
           className={[overlay.panel, overlay.floating, overlay.menu].join(" ")}
@@ -165,17 +166,21 @@ export function CommandPalette({
   open,
   onOpenChange,
   commands,
-  label = "Commands",
+  label: customLabel,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   commands: readonly { label: string; run: () => void }[];
   label?: string;
 }) {
+  const { locale, messages } = useI18n();
+  const label = customLabel ?? messages.commands;
   const [query, search] = useState(""),
     [index, select] = useState(0);
   const options = commands.filter((c) =>
-    c.label.toLowerCase().includes(query.trim().toLowerCase()),
+    c.label
+      .toLocaleLowerCase(locale)
+      .includes(query.trim().toLocaleLowerCase(locale)),
   );
   const id = useId(),
     input = useRef<HTMLInputElement>(null);
@@ -202,13 +207,13 @@ export function CommandPalette({
           <Input
             ref={input}
             role="combobox"
-            aria-label="Find command"
+            aria-label={messages.findCommand}
             aria-controls={id}
             aria-expanded={options.length > 0}
             aria-autocomplete="list"
             aria-activedescendant={active >= 0 ? id + active : undefined}
             value={query}
-            placeholder="Find a command"
+            placeholder={messages.commandPlaceholder}
             onChange={(e) => {
               search(e.target.value);
               select(0);
@@ -251,7 +256,7 @@ export function CommandPalette({
             ))}
           </div>
           <span role="status">
-            {!options.length ? "No matching commands" : null}
+            {!options.length ? messages.noCommands : null}
           </span>
         </div>
       </Dialog.Content>
@@ -301,13 +306,16 @@ export function DataTable<Row>({
   rowKey: (row: Row) => string | number;
   pageSize?: number;
 }) {
+  const { locale, messages } = useI18n();
   const [query, search] = useState(""),
     [page, go] = useState(1),
     [sort, order] = useState({ index: -1, asc: true });
   // Sort a filtered copy so callers can reuse the original ordering in other views.
   const data = rows.filter((row) =>
     columns.some((c) =>
-      String(c.value(row)).toLowerCase().includes(query.toLowerCase()),
+      String(c.value(row))
+        .toLocaleLowerCase(locale)
+        .includes(query.toLocaleLowerCase(locale)),
     ),
   );
   const column = columns[sort.index];
@@ -319,7 +327,7 @@ export function DataTable<Row>({
         (sort.asc ? 1 : -1) *
         (typeof x === "number" && typeof y === "number"
           ? x - y
-          : String(x).localeCompare(String(y), undefined, { numeric: true }))
+          : String(x).localeCompare(String(y), locale, { numeric: true }))
       );
     });
   const size = Number.isFinite(pageSize)
@@ -332,9 +340,9 @@ export function DataTable<Row>({
       <div className={css.filter}>
         <Search size={16} />
         <Input
-          aria-label={"Filter " + label}
+          aria-label={messages.filter(label)}
           type="search"
-          placeholder="Filter rows"
+          placeholder={messages.filterRows}
           value={query}
           onChange={(e) => {
             search(e.target.value);
@@ -384,14 +392,14 @@ export function DataTable<Row>({
           ))}
           {!data.length && (
             <tr>
-              <td colSpan={columns.length}>No matching rows</td>
+              <td colSpan={columns.length}>{messages.noRows}</td>
             </tr>
           )}
         </tbody>
       </Table>
       {pages > 1 && (
         <Pagination
-          label={label + " pages"}
+          label={messages.pages(label)}
           pages={pages}
           page={current}
           onPageChange={go}

@@ -1,3 +1,4 @@
+import { useI18n } from "./I18n.js";
 import {
   Calendar as Month,
   CalendarCell,
@@ -61,14 +62,15 @@ function single(p: DateProps) {
   };
 }
 function Days() {
+  const { messages } = useI18n();
   return (
     <>
       <div className={css.bar}>
-        <Button slot="previous" aria-label="Previous month">
+        <Button slot="previous" aria-label={messages.previousMonth}>
           <ChevronLeft size={17} />
         </Button>
         <Heading />
-        <Button slot="next" aria-label="Next month">
+        <Button slot="next" aria-label={messages.nextMonth}>
           <ChevronRight size={17} />
         </Button>
       </div>

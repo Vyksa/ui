@@ -10,3 +10,4 @@ export * from "./Navigation.js";
 export * from "./Display.js";
 export * from "./Advanced.js";
 export * from "./Dates.js";
+export * from "./I18nProvider.js";

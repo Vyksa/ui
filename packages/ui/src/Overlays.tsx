@@ -1,3 +1,4 @@
+import { useI18n } from "./I18n.js";
 import type { ReactNode, ComponentProps } from "react";
 import { Dialog as D } from "@base-ui/react/dialog";
 import { Popover as P } from "@base-ui/react/popover";
@@ -126,8 +127,9 @@ function MenuContent({
   side = "bottom",
   align = "start",
 }: FloatingProps) {
+  const { messages } = useI18n();
   return (
-    <M.Portal role="region" aria-label="Menu actions">
+    <M.Portal role="region" aria-label={messages.menuActions}>
       <M.Positioner
         className={css.position}
         side={side}
@@ -197,6 +199,7 @@ export const DropdownMenu = {
 };
 
 function ToastStack({ label }: { label: string }) {
+  const { messages } = useI18n();
   const { toasts, close } = T.useToastManager();
   return (
     <T.Portal>
@@ -218,7 +221,7 @@ function ToastStack({ label }: { label: string }) {
             )}
             <T.Close
               aria-hidden={false}
-              aria-label="Dismiss notification"
+              aria-label={messages.dismiss}
               className={css.dismiss}
             >
               <X size={16} />
@@ -231,9 +234,11 @@ function ToastStack({ label }: { label: string }) {
 }
 function Provider({
   children,
-  label = "Notifications",
+  label: customLabel,
   ...props
 }: T.Provider.Props & { label?: string }) {
+  const { messages } = useI18n();
+  const label = customLabel ?? messages.notifications;
   return (
     <T.Provider {...props}>
       {children}

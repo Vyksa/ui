@@ -1,3 +1,4 @@
+import { useI18n } from "./I18n.js";
 import { useState, type CSSProperties } from "react";
 import { Slider as Range } from "@base-ui/react/slider";
 import { RadioGroup } from "@base-ui/react/radio-group";
@@ -39,6 +40,7 @@ export function Slider({
   className,
   ...props
 }: SliderProps) {
+  const { locale } = useI18n();
   const { min = 0, max = 100, step = 1 } = props;
   const steps = (max - min) / step;
   // Keep marks aligned to valid values even for fractional or very fine steps.
@@ -48,7 +50,11 @@ export function Slider({
       ? Math.floor(steps / stride + 1e-8) + 1
       : 0;
   return (
-    <Range.Root<number> {...props} className={[css.base, className].join(" ")}>
+    <Range.Root<number>
+      locale={locale}
+      {...props}
+      className={[css.base, className].join(" ")}
+    >
       <div className={css.caption}>
         <Range.Label>{label}</Range.Label>
         <Range.Value className={css.output}>
@@ -188,9 +194,11 @@ export function Select<T extends string>({
   label,
   items,
   className,
-  placeholder = "Choose an option",
+  placeholder: customPlaceholder,
   ...props
 }: SelectProps<T>) {
+  const { messages } = useI18n();
+  const placeholder = customPlaceholder ?? messages.choose;
   return (
     <Menu.Root<T>
       {...props}

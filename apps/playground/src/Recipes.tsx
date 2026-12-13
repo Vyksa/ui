@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Check, Plus, X } from "lucide-react";
 import {
+  I18nProvider,
   Calendar,
   DatePicker,
   TimePicker,
@@ -1582,4 +1583,37 @@ export function TextExample2() {
 
 export function TextExample3() {
   return <Text variant="number">1,250.00</Text>;
+}
+
+export function I18nProviderExample1() {
+  const [russian, setRussian] = useState(true);
+  return (
+    <Stack>
+      <Switch checked={russian} onCheckedChange={setRussian}>
+        Русский
+      </Switch>
+      <I18nProvider locale={russian ? "ru-RU" : "en-US"}>
+        <DatePicker
+          label={russian ? "Дата" : "Date"}
+          defaultValue="2027-05-04"
+        />
+      </I18nProvider>
+    </Stack>
+  );
+}
+
+export function I18nProviderExample2() {
+  return (
+    <I18nProvider locale="ru">
+      <Combobox label="Город" items={["Выкса", "Москва", "Самара"]} />
+    </I18nProvider>
+  );
+}
+
+export function I18nProviderExample3() {
+  return (
+    <I18nProvider locale="ru-RU">
+      <Slider label="Вес" step={0.1} max={10} defaultValue={2.5} unit=" кг" />
+    </I18nProvider>
+  );
 }

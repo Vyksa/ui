@@ -42,6 +42,7 @@ export const groups = {
   ],
   Data: ["Table", "DataTable", "Card", "Avatar", "Badge", "Accordion"],
   Feedback: ["Alert", "Progress", "Spinner", "Skeleton", "EmptyState"],
+  Localization: ["I18nProvider"],
   Layout: [
     "Stack",
     "Flex",
